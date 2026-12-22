@@ -15,3 +15,5 @@ This site is designed and refined with iLL (Portfolio: Business Analysis Space) 
 ## Structure
 
 - `index.html` — the complete self-contained portfolio page (styles, scripts, and images inlined).
+
+<!-- Deployment verified Dec 22, 2026. -->
