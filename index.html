@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>Guillermo Vasquez — Portfolio</title>
-<meta name="description" content="Guillermo Vasquez, Ciudad Juárez, Mexico. IT Manager, Business Analyst and Project Manager focused on process improvement, RPA automation, BI and compliance.">
+<title>Guillermo Vásquez — Portfolio</title>
+<meta name="description" content="Guillermo Vásquez, Ciudad Juárez, Mexico. IT Manager, Business Analyst and Project Manager focused on process improvement, automation, BI and compliance.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
@@ -155,7 +155,12 @@ header.scrolled .contact-pill:hover{background:var(--violet)}
 
 /* focus tiles */
 .focus{background:var(--white)}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.4vw,44px);margin-top:52px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.4vw,44px);margin-top:52px;align-items:stretch}
+/* equal-height tiles; the link-row block is pushed to the shared bottom
+   baseline, so all three blocks start at the same vertical level even
+   when a description runs shorter than the others */
+.tile{display:flex;flex-direction:column;height:100%}
+.tile .rows{margin-top:auto}
 .tile-art{background:radial-gradient(420px 300px at 72% 22%,rgba(139,92,246,.4),transparent 62%),
   radial-gradient(380px 280px at 20% 88%,rgba(34,211,238,.28),transparent 60%),var(--navy2);
   border-radius:20px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -1209,25 +1214,13 @@ footer{background:var(--navy);color:#fff;border-top:1px solid var(--line-d);padd
   *{transition-duration:.01ms !important;transition-delay:0s !important}
 }
 
-/* exported-version fix: animated geometric squares behind portrait */
-.hero-art svg .sq{transform-box:view-box;transform-origin:200px 200px}
-.hero-art svg .sq1{animation:sqDrift1 26s ease-in-out infinite alternate}
-.hero-art svg .sq2{animation:sqDrift2 32s ease-in-out infinite alternate}
-.hero-art svg .sq3{animation:sqDrift3 22s ease-in-out infinite alternate}
-@keyframes sqDrift1{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-@keyframes sqDrift2{from{transform:rotate(2.5deg)}to{transform:rotate(-2.5deg)}}
-@keyframes sqDrift3{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
-@media (prefers-reduced-motion:reduce){.hero-art svg .sq{animation:none}}
-.brand{cursor:pointer}
-
-/* exported-version fix v2: geometric squares as pure CSS (render everywhere) */
+/* exported-version: geometric squares as pure CSS */
 .geo-squares{position:relative;width:min(520px,100%);aspect-ratio:1/1;flex:none}
 .geo-sq{position:absolute;border-radius:16%;padding:1px;box-sizing:border-box;
   background:linear-gradient(135deg,rgba(34,211,238,.9),rgba(129,140,248,.75),rgba(192,132,252,.9));
   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
   -webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
-.geo-sq::after{content:"";position:absolute;inset:1px;border-radius:inherit;
-  background:linear-gradient(135deg,rgba(34,211,238,.10),rgba(139,92,246,.03))}
+.geo-sq::after{content:"";position:absolute;inset:1px;border-radius:inherit;background:linear-gradient(135deg,rgba(34,211,238,.10),rgba(139,92,246,.03))}
 .geo-sq1{inset:17.5%;opacity:.52;animation:geoDrift1 26s ease-in-out infinite alternate}
 .geo-sq2{inset:25%;opacity:.40;animation:geoDrift2 32s ease-in-out infinite alternate}
 .geo-sq2::after{background:none}
@@ -1239,6 +1232,7 @@ footer{background:var(--navy);color:#fff;border-top:1px solid var(--line-d);padd
 @media (max-width:900px){.geo-squares{width:min(360px,92vw)}}
 @media (min-width:641px) and (max-width:900px){.geo-squares{width:min(400px,80vw)}}
 @media (prefers-reduced-motion:reduce){.geo-sq{animation:none}}
+.brand{cursor:pointer}
 </style>
 </head>
 <body>
@@ -2172,24 +2166,7 @@ tabs.forEach(function(tab, i){
 });
 selectStep(0, false);
 
-// In-page navigation (exported-version fix): intercept every anchor link
-// so Focus/Proof/Experience/Process/Principles/Contact and the GV logo
-// scroll within this document instead of resolving against the host domain.
-document.querySelectorAll('a[href^="#"]').forEach(function(link){
-  link.addEventListener('click', function(ev){
-    var id = link.getAttribute('href').slice(1);
-    var target = id ? document.getElementById(id) : null;
-    ev.preventDefault();
-    if (typeof setMenu === 'function') setMenu(false);
-    if (!target || id === 'top') {
-      window.scrollTo({top:0, behavior:'smooth'});
-    } else {
-      var y = target.getBoundingClientRect().top + window.pageYOffset - 64;
-      window.scrollTo({top:Math.max(0, y), behavior:'smooth'});
-    }
-    history.replaceState(null, '', '#' + (id || 'top'));
-  });
-});
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');e.preventDefault();if(typeof setMenu==='function')setMenu(false);if(id==='#top'||!document.querySelector(id)){window.scrollTo({top:0,behavior:'smooth'});}else{var y=document.querySelector(id).getBoundingClientRect().top+window.scrollY-64;window.scrollTo({top:y,behavior:'smooth'});}history.replaceState(null,'',id);});});
 </script>
 </body>
 </html>
