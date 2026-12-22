@@ -4,7 +4,7 @@ Personal portfolio of Guillermo Vásquez (Ciudad Juárez, Mexico): IT Manager, B
 
 ## About this repository
 
-This site is designed and refined in Muse (Portfolio: Business Analysis Space) and published here through a structured GitHub workflow:
+This site is designed and refined with iLL (Portfolio: Business Analysis Space) and published here through a structured GitHub workflow:
 
 - `main` always represents the stable, approved production version.
 - Improvements are developed on branches (`feature/...`, `fix/...`, `content/...`).
