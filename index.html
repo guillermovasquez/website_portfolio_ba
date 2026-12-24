@@ -11,6 +11,20 @@
 <meta name="theme-color" content="#050b1d">
 <title>Guillermo Vásquez — Portfolio</title>
 <meta name="description" content="Guillermo Vásquez, Ciudad Juárez, Mexico. IT Manager, Business Analyst and Project Manager focused on process improvement, automation, BI and compliance.">
+<!-- social preview: Open Graph + Twitter Card, so the shared portfolio
+     link shows a proper title, description and image on LinkedIn / X -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guillermo Vásquez-Delgado — Portfolio">
+<meta property="og:description" content="IT Manager, Business Analyst and Project Manager. Process improvement, automation, BI and compliance — from Ciudad Juárez, Mexico.">
+<meta property="og:url" content="https://guillermovasquez.github.io/website_portfolio_ba/">
+<meta property="og:image" content="https://guillermovasquez.github.io/website_portfolio_ba/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guillermo Vásquez-Delgado — From friction to flow. IT Manager, Business Analyst and Project Manager, Ciudad Juárez, Mexico.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guillermo Vásquez-Delgado — Portfolio">
+<meta name="twitter:description" content="IT Manager, Business Analyst and Project Manager. Process improvement, automation, BI and compliance — from Ciudad Juárez, Mexico.">
+<meta name="twitter:image" content="https://guillermovasquez.github.io/website_portfolio_ba/assets/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
@@ -77,6 +91,13 @@ header.scrolled .header-social .social-btn:hover{color:var(--violet);
   color:#fff;padding:150px 0 0;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center}
 .hero h1{font-size:clamp(36px,5.8vw,76px);line-height:1.02;font-weight:600;letter-spacing:-.025em;margin:0 0 30px}
+/* rotating headlines (see script after the h1): the three longer options
+   are set a touch smaller — same Montserrat, weight and two-line layout —
+   so their longest line fits the hero column instead of wrapping to a
+   third line. In Montserrat the longest lines measure ~7.9em (options
+   2–3) and ~8.4em (option 4) against a column of ~7.9em at the 76px cap. */
+.hero h1.headline-long{font-size:clamp(35px,5.6vw,73.5px)}
+.hero h1.headline-longest{font-size:clamp(33px,5.35vw,70px)}
 /* size scaled so the longest label ("IT Leadership & Delivery") fits the
    left hero column on one line at every desktop width */
 .rotator{display:block;font-size:clamp(26px,3.8vw,48px);line-height:1.12;height:1.12em;white-space:nowrap;
@@ -408,7 +429,7 @@ header.scrolled .header-social .social-btn:hover{color:var(--violet);
   30%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-input{
   animation:kInput 10s ease-in-out infinite;animation-delay:calc(var(--d,0s) - 10s)}
-@keyframes kInput{0%,12%{opacity:1}20%,97%{opacity:.45}100%{opacity:1}}
+@keyframes kInput{0%,12%{opacity:1}20%,96%{opacity:.45}100%{opacity:1}}
 /* gained layers appear with each arrival, then fade together at reset
    (fade stops compensate each layer's phase delay) */
 .stories.inview .story-panel:not([hidden]) .k-layer{
@@ -429,8 +450,13 @@ header.scrolled .header-social .social-btn:hover{color:var(--violet);
    Finance 6.1-7.5 (extra time in its check landing), protected zone
    and dimming 7.55-8.0, hold 8.0-9.2, forward reset 9.2-10. Head-dots
    are twin paths sharing each branch's timing, so the dot is always
-   the true leading edge of its line. */
-.stories.inview .story-panel:not([hidden]) .k-trunk{animation:kTrunk 10s cubic-bezier(.45,.05,.35,1) infinite}
+   the true leading edge of its line. Each drawn line and head-dot also
+   carries a second, opacity-only animation (the *Fade keyframes,
+   listed last so it wins for opacity): the dashoffset motion is
+   unchanged, but tips fade in over ~120ms and head-dots fade out over
+   ~180ms instead of popping in a single frame. The same treatment
+   softens story 03's ring closers, sweep and support spokes. */
+.stories.inview .story-panel:not([hidden]) .k-trunk{animation:kTrunk 10s cubic-bezier(.45,.05,.35,1) infinite,kTrunkFade 10s ease-in-out infinite}
 @keyframes kTrunk{
   0%,45%{stroke-dashoffset:100;opacity:0}
   45.3%{stroke-dashoffset:96;opacity:1}
@@ -438,13 +464,15 @@ header.scrolled .header-social .social-btn:hover{color:var(--violet);
   80%,92%{stroke-dashoffset:0;opacity:.5}
   97%{stroke-dashoffset:0;opacity:0}
   100%{stroke-dashoffset:100;opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-trunk-head{animation:kTrunkHead 10s cubic-bezier(.45,.05,.35,1) infinite}
+@keyframes kTrunkFade{0%,45%{opacity:0}46.2%,75%{opacity:1}80%,92%{opacity:.5}97%,100%{opacity:0}}
+.stories.inview .story-panel:not([hidden]) .k-trunk-head{animation:kTrunkHead 10s cubic-bezier(.45,.05,.35,1) infinite,kTrunkHeadFade 10s ease-in-out infinite}
 @keyframes kTrunkHead{
   0%,45%{stroke-dashoffset:0;opacity:0}
   45.3%{stroke-dashoffset:-4;opacity:1}
   49%{stroke-dashoffset:-100;opacity:1}
   49.3%,100%{stroke-dashoffset:-100;opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-spine{animation:kSpine 10s linear infinite}
+@keyframes kTrunkHeadFade{0%,45%{opacity:0}46.2%,49%{opacity:1}50.8%,100%{opacity:0}}
+.stories.inview .story-panel:not([hidden]) .k-spine{animation:kSpine 10s linear infinite,kSpineFade 10s ease-in-out infinite}
 @keyframes kSpine{
   0%,49%{stroke-dashoffset:100;opacity:0}
   49.3%{stroke-dashoffset:94;opacity:1}
@@ -452,21 +480,22 @@ header.scrolled .header-social .social-btn:hover{color:var(--violet);
   80%,92%{stroke-dashoffset:0;opacity:.35}
   97%{stroke-dashoffset:0;opacity:0}
   100%{stroke-dashoffset:100;opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-branch-planned{animation:kBranchPlanned 10s cubic-bezier(.3,.6,.35,1) infinite}
+@keyframes kSpineFade{0%,49%{opacity:0}50.2%,75%{opacity:1}80%,92%{opacity:.35}97%,100%{opacity:0}}
+.stories.inview .story-panel:not([hidden]) .k-branch-planned{animation:kBranchPlanned 10s cubic-bezier(.3,.6,.35,1) infinite,kBranchPlannedFade 10s ease-in-out infinite}
 @keyframes kBranchPlanned{
   0%,52%{stroke-dashoffset:100;opacity:0}
   52.3%{stroke-dashoffset:96;opacity:1}
   61%,75%{stroke-dashoffset:0;opacity:1}
   80%,92%{stroke-dashoffset:0;opacity:.35}
   97%,100%{stroke-dashoffset:0;opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-branch-core{animation:kBranchCore 10s cubic-bezier(.3,.6,.35,1) infinite}
+.stories.inview .story-panel:not([hidden]) .k-branch-core{animation:kBranchCore 10s cubic-bezier(.3,.6,.35,1) infinite,kBranchCoreFade 10s ease-in-out infinite}
 @keyframes kBranchCore{
   0%,56%{stroke-dashoffset:100;opacity:0}
   56.3%{stroke-dashoffset:96;opacity:1}
   65%,75%{stroke-dashoffset:0;opacity:1}
   80%,92%{stroke-dashoffset:0;opacity:.35}
   97%,100%{stroke-dashoffset:0;opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-branch-finance{animation:kBranchFinance 10s cubic-bezier(.3,.6,.35,1) infinite}
+.stories.inview .story-panel:not([hidden]) .k-branch-finance{animation:kBranchFinance 10s cubic-bezier(.3,.6,.35,1) infinite,kBranchFinanceFade 10s ease-in-out infinite}
 @keyframes kBranchFinance{
   0%,61%{stroke-dashoffset:100;opacity:0}
   61.3%{stroke-dashoffset:96;opacity:1}
@@ -475,19 +504,22 @@ header.scrolled .header-social .social-btn:hover{color:var(--violet);
   73.5%,75%{stroke-dashoffset:0;opacity:1}
   80%,92%{stroke-dashoffset:0;opacity:.35}
   97%,100%{stroke-dashoffset:0;opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-head-planned{animation:kHeadPlanned 10s cubic-bezier(.3,.6,.35,1) infinite}
+@keyframes kBranchPlannedFade{0%,52%{opacity:0}53.2%,75%{opacity:1}80%,92%{opacity:.35}97%,100%{opacity:0}}
+@keyframes kBranchCoreFade{0%,56%{opacity:0}57.2%,75%{opacity:1}80%,92%{opacity:.35}97%,100%{opacity:0}}
+@keyframes kBranchFinanceFade{0%,61%{opacity:0}62.2%,75%{opacity:1}80%,92%{opacity:.35}97%,100%{opacity:0}}
+.stories.inview .story-panel:not([hidden]) .k-head-planned{animation:kHeadPlanned 10s cubic-bezier(.3,.6,.35,1) infinite,kHeadPlannedFade 10s ease-in-out infinite}
 @keyframes kHeadPlanned{
   0%,52%{stroke-dashoffset:0;opacity:0}
   52.3%{stroke-dashoffset:-4;opacity:1}
   61%{stroke-dashoffset:-100;opacity:1}
   61.3%,100%{stroke-dashoffset:-100;opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-head-core{animation:kHeadCore 10s cubic-bezier(.3,.6,.35,1) infinite}
+.stories.inview .story-panel:not([hidden]) .k-head-core{animation:kHeadCore 10s cubic-bezier(.3,.6,.35,1) infinite,kHeadCoreFade 10s ease-in-out infinite}
 @keyframes kHeadCore{
   0%,56%{stroke-dashoffset:0;opacity:0}
   56.3%{stroke-dashoffset:-4;opacity:1}
   65%{stroke-dashoffset:-100;opacity:1}
   65.3%,100%{stroke-dashoffset:-100;opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-head-finance{animation:kHeadFinance 10s cubic-bezier(.3,.6,.35,1) infinite}
+.stories.inview .story-panel:not([hidden]) .k-head-finance{animation:kHeadFinance 10s cubic-bezier(.3,.6,.35,1) infinite,kHeadFinanceFade 10s ease-in-out infinite}
 @keyframes kHeadFinance{
   0%,61%{stroke-dashoffset:0;opacity:0}
   61.3%{stroke-dashoffset:-4;opacity:1}
@@ -495,46 +527,49 @@ header.scrolled .header-social .social-btn:hover{color:var(--violet);
   71.5%{stroke-dashoffset:-89;opacity:1}
   73.5%,75%{stroke-dashoffset:-100;opacity:1}
   75.3%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes kHeadPlannedFade{0%,52%{opacity:0}53.2%,61%{opacity:1}62.8%,100%{opacity:0}}
+@keyframes kHeadCoreFade{0%,56%{opacity:0}57.2%,65%{opacity:1}66.8%,100%{opacity:0}}
+@keyframes kHeadFinanceFade{0%,61%{opacity:0}62.2%,75%{opacity:1}76.8%,100%{opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-mint-planned{animation:kMintPlanned 10s ease-in-out infinite}
 @keyframes kMintPlanned{
   0%,61%{stroke-dashoffset:0;opacity:0}
-  63%,92%{stroke-dashoffset:0;opacity:1}
+  64%,92%{stroke-dashoffset:0;opacity:1}
   98.5%{stroke-dashoffset:-100;opacity:1}
   99%,100%{stroke-dashoffset:-100;opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-mint-core{animation:kMintCore 10s ease-in-out infinite}
 @keyframes kMintCore{
   0%,65%{stroke-dashoffset:0;opacity:0}
-  67%,92%{stroke-dashoffset:0;opacity:1}
+  68%,92%{stroke-dashoffset:0;opacity:1}
   98.5%{stroke-dashoffset:-100;opacity:1}
   99%,100%{stroke-dashoffset:-100;opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-mint-finance{animation:kMintFinance 10s ease-in-out infinite}
 @keyframes kMintFinance{
   0%,75%{stroke-dashoffset:0;opacity:0}
-  77%,92%{stroke-dashoffset:0;opacity:1}
+  78%,92%{stroke-dashoffset:0;opacity:1}
   98.5%{stroke-dashoffset:-100;opacity:1}
   99%,100%{stroke-dashoffset:-100;opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-label-planned{animation:kLabelPlanned 10s ease-in-out infinite}
-@keyframes kLabelPlanned{0%,61%{opacity:.55}63%,92%{opacity:1}97%,100%{opacity:.55}}
+@keyframes kLabelPlanned{0%,61%{opacity:.55}64%,92%{opacity:1}97%,100%{opacity:.55}}
 .stories.inview .story-panel:not([hidden]) .k-label-core{animation:kLabelCore 10s ease-in-out infinite}
-@keyframes kLabelCore{0%,65%{opacity:.55}67%,92%{opacity:1}97%,100%{opacity:.55}}
+@keyframes kLabelCore{0%,65%{opacity:.55}68%,92%{opacity:1}97%,100%{opacity:.55}}
 .stories.inview .story-panel:not([hidden]) .k-label-finance{animation:kLabelFinance 10s ease-in-out infinite}
-@keyframes kLabelFinance{0%,75%{opacity:.55}77%,92%{opacity:1}97%,100%{opacity:.55}}
+@keyframes kLabelFinance{0%,75%{opacity:.55}78%,92%{opacity:1}97%,100%{opacity:.55}}
 .stories.inview .story-panel:not([hidden]) .k-solder-planned{animation:kSolderPlanned 10s ease-out infinite}
 @keyframes kSolderPlanned{
   0%,52%{transform:scale(0);opacity:0}
-  53.5%,75%{transform:scale(1);opacity:1}
+  54.8%,75%{transform:scale(1);opacity:1}
   80%,92%{transform:scale(1);opacity:.6}
   97%,100%{transform:scale(1);opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-solder-core{animation:kSolderCore 10s ease-out infinite}
 @keyframes kSolderCore{
   0%,56%{transform:scale(0);opacity:0}
-  57.5%,75%{transform:scale(1);opacity:1}
+  58.8%,75%{transform:scale(1);opacity:1}
   80%,92%{transform:scale(1);opacity:.6}
   97%,100%{transform:scale(1);opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-solder-finance{animation:kSolderFinance 10s ease-out infinite}
 @keyframes kSolderFinance{
   0%,61%{transform:scale(0);opacity:0}
-  62.5%,75%{transform:scale(1);opacity:1}
+  63.8%,75%{transform:scale(1);opacity:1}
   80%,92%{transform:scale(1);opacity:.6}
   97%,100%{transform:scale(1);opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-zone{animation:kZone 10s ease-out infinite}
@@ -543,11 +578,11 @@ header.scrolled .header-social .social-btn:hover{color:var(--violet);
   80%,92%{transform:scale(1);opacity:1}
   97%,100%{transform:scale(.99);opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-bus-check-planned{animation:kBusCheckPlanned 10s ease-out infinite}
-@keyframes kBusCheckPlanned{0%,61%{opacity:0;transform:scale(.55)}63%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes kBusCheckPlanned{0%,61%{opacity:0;transform:scale(.55)}64%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
 .stories.inview .story-panel:not([hidden]) .k-bus-check-core{animation:kBusCheckCore 10s ease-out infinite}
-@keyframes kBusCheckCore{0%,65%{opacity:0;transform:scale(.55)}67%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes kBusCheckCore{0%,65%{opacity:0;transform:scale(.55)}68%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
 .stories.inview .story-panel:not([hidden]) .k-bus-check-finance{animation:kBusCheckFinance 10s ease-out infinite}
-@keyframes kBusCheckFinance{0%,73.5%{opacity:0;transform:scale(.55)}75.5%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes kBusCheckFinance{0%,73.5%{opacity:0;transform:scale(.55)}76.5%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
 .stories.inview .story-panel:not([hidden]) .k-closewin{animation:kCloseWin 10s ease-out infinite}
 @keyframes kCloseWin{0%,75.5%{opacity:.3}80%,92%{opacity:1}97%,100%{opacity:.3}}
 .stories.inview .story-panel:not([hidden]) .k-no-clash{animation:kNoClash 10s ease-in-out infinite}
@@ -651,12 +686,12 @@ header.scrolled .header-social .social-btn:hover{color:var(--violet);
   0%,14%{stroke-dashoffset:100;animation-timing-function:cubic-bezier(.25,.1,.25,1)}
   18.8%,19%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.4,0,.6,1)}
   24%,100%{stroke-dashoffset:-100}}
-@keyframes kRayFade1{0%,22.8%{opacity:1}24%,100%{opacity:0}}
+@keyframes kRayFade1{0%,21.8%{opacity:1}24%,100%{opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-glint-1{animation:kGlint1 10s linear infinite,kGlintFade1 10s ease-in-out infinite}
 @keyframes kGlint1{
   0%,14%{stroke-dashoffset:5;animation-timing-function:cubic-bezier(.25,.1,.25,1)}
   18.8%,100%{stroke-dashoffset:-95}}
-@keyframes kGlintFade1{0%,14%{opacity:0}14.4%,19.4%{opacity:.6}21.4%,100%{opacity:0}}
+@keyframes kGlintFade1{0%,14%{opacity:0}15.6%,19.4%{opacity:.6}21.4%,100%{opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-arc-2{animation:kArc2 10s linear infinite}
 @keyframes kArc2{
   0%,18.2%{transform:translate(var(--sx),var(--sy)) scale(.42) rotate(0deg);opacity:.5;filter:brightness(1);animation-timing-function:cubic-bezier(0,0,.2,1)}
@@ -718,12 +753,12 @@ header.scrolled .header-social .social-btn:hover{color:var(--violet);
   0%,14.6%{stroke-dashoffset:100;animation-timing-function:cubic-bezier(.25,.1,.25,1)}
   19.4%,19.6%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.4,0,.6,1)}
   24.6%,100%{stroke-dashoffset:-100}}
-@keyframes kRayFade2{0%,23.4%{opacity:1}24.6%,100%{opacity:0}}
+@keyframes kRayFade2{0%,22.4%{opacity:1}24.6%,100%{opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-glint-2{animation:kGlint2 10s linear infinite,kGlintFade2 10s ease-in-out infinite}
 @keyframes kGlint2{
   0%,14.6%{stroke-dashoffset:5;animation-timing-function:cubic-bezier(.25,.1,.25,1)}
   19.4%,100%{stroke-dashoffset:-95}}
-@keyframes kGlintFade2{0%,14.6%{opacity:0}15%,20%{opacity:.6}22%,100%{opacity:0}}
+@keyframes kGlintFade2{0%,14.6%{opacity:0}16.2%,20%{opacity:.6}22%,100%{opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-arc-3{animation:kArc3 10s linear infinite}
 @keyframes kArc3{
   0%,18.8%{transform:translate(var(--sx),var(--sy)) scale(.42) rotate(0deg);opacity:.5;filter:brightness(1);animation-timing-function:cubic-bezier(0,0,.2,1)}
@@ -785,12 +820,12 @@ header.scrolled .header-social .social-btn:hover{color:var(--violet);
   0%,15.2%{stroke-dashoffset:100;animation-timing-function:cubic-bezier(.25,.1,.25,1)}
   20%,20.2%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.4,0,.6,1)}
   25.2%,100%{stroke-dashoffset:-100}}
-@keyframes kRayFade3{0%,24%{opacity:1}25.2%,100%{opacity:0}}
+@keyframes kRayFade3{0%,23%{opacity:1}25.2%,100%{opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-glint-3{animation:kGlint3 10s linear infinite,kGlintFade3 10s ease-in-out infinite}
 @keyframes kGlint3{
   0%,15.2%{stroke-dashoffset:5;animation-timing-function:cubic-bezier(.25,.1,.25,1)}
   20%,100%{stroke-dashoffset:-95}}
-@keyframes kGlintFade3{0%,15.2%{opacity:0}15.6%,20.6%{opacity:.6}22.6%,100%{opacity:0}}
+@keyframes kGlintFade3{0%,15.2%{opacity:0}16.8%,20.6%{opacity:.6}22.6%,100%{opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-seam{animation:kSeam 10s linear infinite}
 @keyframes kSeam{
   0%{stroke-dashoffset:100;opacity:0}
@@ -799,52 +834,55 @@ header.scrolled .header-social .social-btn:hover{color:var(--violet);
   38.5%{stroke-dashoffset:0;opacity:0}
   39%,100%{stroke-dashoffset:100;opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-key-1{animation:kKey1 10s ease-in-out infinite}
-@keyframes kKey1{0%,31.4%{opacity:.7}33.2%,93%{opacity:1}97%,100%{opacity:.7}}
+@keyframes kKey1{0%,31.4%{opacity:.7}34.4%,93%{opacity:1}97%,100%{opacity:.7}}
 .stories.inview .story-panel:not([hidden]) .k-key-2{animation:kKey2 10s ease-in-out infinite}
-@keyframes kKey2{0%,31.5%{opacity:.7}33.3%,93%{opacity:1}97%,100%{opacity:.7}}
+@keyframes kKey2{0%,31.5%{opacity:.7}34.5%,93%{opacity:1}97%,100%{opacity:.7}}
 .stories.inview .story-panel:not([hidden]) .k-key-3{animation:kKey3 10s ease-in-out infinite}
-@keyframes kKey3{0%,31.6%{opacity:.7}33.4%,93%{opacity:1}97%,100%{opacity:.7}}
+@keyframes kKey3{0%,31.6%{opacity:.7}34.6%,93%{opacity:1}97%,100%{opacity:.7}}
 .stories.inview .story-panel:not([hidden]) .k-stitch{animation:kStitch 10s ease-in-out infinite}
 @keyframes kStitch{
   0%{opacity:.7}7%{opacity:1}14%{opacity:.7}36%{opacity:.95}
   42%,93%{opacity:0}97%,100%{opacity:.7}}
-.stories.inview .story-panel:not([hidden]) .k-closer{animation:kCloser 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-closer{animation:kCloser 10s ease-in-out infinite,kCloserFade 10s ease-in-out infinite}
 @keyframes kCloser{
   0%,36%{stroke-dashoffset:100;opacity:0}
   36.5%{stroke-dashoffset:92;opacity:1}
   42%,93%{stroke-dashoffset:0;opacity:1}
   97%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes kCloserFade{0%,36%{opacity:0}37.2%,93%{opacity:1}97%,100%{opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-notch{animation:kNotch 10s ease-in-out infinite}
 @keyframes kNotch{0%,36%{opacity:0}42%,93%{opacity:.5}97%,100%{opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-sweep{animation:kSweep 10s cubic-bezier(.45,.05,.55,.95) infinite}
+.stories.inview .story-panel:not([hidden]) .k-sweep{animation:kSweep 10s cubic-bezier(.45,.05,.55,.95) infinite,kSweepFade 10s ease-in-out infinite}
 @keyframes kSweep{
   0%,42%{stroke-dashoffset:-40;opacity:0}
   42.5%{stroke-dashoffset:-42;opacity:1}
   68%{stroke-dashoffset:-130;opacity:1}
   71%{stroke-dashoffset:-134;opacity:0}
   100%{stroke-dashoffset:-40;opacity:0}}
+@keyframes kSweepFade{0%,42%{opacity:0}44%,68%{opacity:1}71%,100%{opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-station-1{animation:kStation1 10s ease-in-out infinite}
-@keyframes kStation1{0%,44%{opacity:.45}46.5%,93%{opacity:1}97%,100%{opacity:.45}}
+@keyframes kStation1{0%,44%{opacity:.45}47.4%,93%{opacity:1}97%,100%{opacity:.45}}
 .stories.inview .story-panel:not([hidden]) .k-station-2{animation:kStation2 10s ease-in-out infinite}
-@keyframes kStation2{0%,51%{opacity:.45}53.5%,93%{opacity:1}97%,100%{opacity:.45}}
+@keyframes kStation2{0%,51%{opacity:.45}54.4%,93%{opacity:1}97%,100%{opacity:.45}}
 .stories.inview .story-panel:not([hidden]) .k-station-3{animation:kStation3 10s ease-in-out infinite}
-@keyframes kStation3{0%,57.5%{opacity:.45}60%,93%{opacity:1}97%,100%{opacity:.45}}
+@keyframes kStation3{0%,57.5%{opacity:.45}60.9%,93%{opacity:1}97%,100%{opacity:.45}}
 .stories.inview .story-panel:not([hidden]) .k-station-4{animation:kStation4 10s ease-in-out infinite}
-@keyframes kStation4{0%,65.5%{opacity:.45}68%,93%{opacity:1}97%,100%{opacity:.45}}
+@keyframes kStation4{0%,65.5%{opacity:.45}68.9%,93%{opacity:1}97%,100%{opacity:.45}}
 .stories.inview .story-panel:not([hidden]) .k-check-1{animation:kCheck1 10s ease-in-out infinite}
-@keyframes kCheck1{0%,44%{opacity:0;transform:scale(.6)}46.5%,93%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes kCheck1{0%,44%{opacity:0;transform:scale(.6)}47.4%,93%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
 .stories.inview .story-panel:not([hidden]) .k-check-2{animation:kCheck2 10s ease-in-out infinite}
-@keyframes kCheck2{0%,51%{opacity:0;transform:scale(.6)}53.5%,93%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes kCheck2{0%,51%{opacity:0;transform:scale(.6)}54.4%,93%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
 .stories.inview .story-panel:not([hidden]) .k-check-3{animation:kCheck3 10s ease-in-out infinite}
-@keyframes kCheck3{0%,57.5%{opacity:0;transform:scale(.6)}60%,93%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes kCheck3{0%,57.5%{opacity:0;transform:scale(.6)}60.9%,93%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
 .stories.inview .story-panel:not([hidden]) .k-check-4{animation:kCheck4 10s ease-in-out infinite}
-@keyframes kCheck4{0%,65.5%{opacity:0;transform:scale(.6)}68%,93%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
-.stories.inview .story-panel:not([hidden]) .k-spoke{animation:kSpoke 10s ease-in-out infinite}
+@keyframes kCheck4{0%,65.5%{opacity:0;transform:scale(.6)}68.9%,93%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+.stories.inview .story-panel:not([hidden]) .k-spoke{animation:kSpoke 10s ease-in-out infinite,kSpokeFade 10s ease-in-out infinite}
 @keyframes kSpoke{
   0%,68%{stroke-dashoffset:100;opacity:0}
   68.5%{stroke-dashoffset:92;opacity:1}
   74%,93%{stroke-dashoffset:0;opacity:1}
   97%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes kSpokeFade{0%,68%{opacity:0}69.2%,93%{opacity:1}97%,100%{opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-team{animation:kTeam 10s ease-in-out infinite}
 @keyframes kTeam{0%,68%{opacity:.4}74%,93%{opacity:1}98%,100%{opacity:.4}}
 
@@ -933,6 +971,27 @@ header.scrolled .header-social .social-btn:hover{color:var(--violet);
   .story-metric .m-value{font-size:25px}
   .case-toggle{width:100%}
 }
+/* CPJ team labels at intermediate widths: in one row, CHANGE MGMT and
+   OFFICE OF CLOSE touch at 641-739px (single-column panel, narrow art)
+   and again at 901-1079px (the 262px rail returns and squeezes the
+   panel; worst at 901px, where the four labels are wider than the
+   column itself, so no type size can fit them on one line readably).
+   In just those ranges the labels stagger over two rows exactly as on
+   phones (1+3 above, 2+4 below, tick at each node's x), keeping the
+   desktop type size, wording, colors and node alignment. Widths where
+   one row already clears comfortably (740-900px, 1080px+) and the
+   desktop design are untouched. */
+@media (min-width:641px) and (max-width:739px),(min-width:901px) and (max-width:1079px){
+  .cpj-cols{height:38px}
+  .cpj-cols span:nth-child(1),.cpj-cols span:nth-child(3){top:0}
+  .cpj-cols span:nth-child(2),.cpj-cols span:nth-child(4){top:19px}
+  .cpj-cols span::after{content:"";position:absolute;top:calc(100% + 3px);
+    width:1px;height:5px;background:rgba(170,179,200,.45)}
+  .cpj-cols span:nth-child(1)::after{left:0;height:19px}
+  .cpj-cols span:nth-child(2)::after{left:50%}
+  .cpj-cols span:nth-child(3)::after{left:50%;height:19px}
+  .cpj-cols span:nth-child(4)::after{right:0}
+}
 @media (prefers-reduced-motion:reduce){
   .story-panel.play,.case-more{animation:none}
   .stories .travel{display:none}
@@ -951,12 +1010,38 @@ header.scrolled .header-social .social-btn:hover{color:var(--violet);
 .split-art svg{width:66%;height:auto;transform:rotate(14deg)}
 .split-art img{width:100%;height:100%;object-fit:cover;display:block}
 
-/* capabilities dark */
+/* capabilities dark: each card expands in place (one open at a time) to
+   reveal a detailed description below the short one. The title is a real
+   button (Enter/Space, aria-expanded); clicking anywhere on the card
+   toggles it too — see the capabilities script. Height animates with
+   grid-template-rows 0fr -> 1fr, as the mobile menu does, and the
+   detail fades in; visibility keeps collapsed text out of the
+   accessibility tree. Closed cards render exactly as before, apart
+   from the chevron affordance beside the title. */
 .cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
-.cap{border:1px solid var(--line-d);border-radius:18px;padding:30px 28px;transition:border-color .25s,background .25s}
+.cap{border:1px solid var(--line-d);border-radius:18px;padding:30px 28px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:border-color .25s,background .25s}
 .cap:hover{border-color:rgba(34,211,238,.6);background:rgba(255,255,255,.03)}
+.cap.is-open{border-color:rgba(34,211,238,.6);background:rgba(255,255,255,.03)}
 .cap h3{font-size:20px;font-weight:600;margin:0 0 10px}
+.cap-toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;
+  appearance:none;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;
+  color:inherit;font:inherit;letter-spacing:inherit}
+.cap-toggle:focus-visible{outline:2px solid var(--cyan);outline-offset:5px;border-radius:8px}
+.cap-chevron{flex:none;display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:50%;border:1px solid var(--line-d);color:var(--gray-d);
+  transition:transform .38s ease,color .25s,border-color .25s}
+.cap-chevron svg{width:15px;height:15px;display:block}
+.cap:hover .cap-chevron{color:var(--cyan);border-color:rgba(34,211,238,.6)}
+.cap.is-open .cap-chevron{transform:rotate(180deg);color:var(--cyan);border-color:rgba(34,211,238,.6)}
 .cap p{color:var(--gray-d);line-height:1.7;margin:0;font-size:15px}
+.cap-detail{display:grid;grid-template-rows:0fr;visibility:hidden;
+  transition:grid-template-rows .38s ease,visibility 0s linear .38s}
+.cap.is-open .cap-detail{grid-template-rows:1fr;visibility:visible;
+  transition:grid-template-rows .38s ease}
+.cap-detail-inner{overflow:hidden;min-height:0;opacity:0;transition:opacity .3s ease}
+.cap.is-open .cap-detail-inner{opacity:1;transition:opacity .3s ease .06s}
+.cap-detail p{margin-top:16px;padding-top:16px;border-top:1px solid var(--line-d)}
 
 /* experience */
 .exp-list{margin-top:48px;border-top:1px solid var(--line)}
@@ -1174,6 +1259,9 @@ footer{background:var(--navy);color:#fff;border-top:1px solid var(--line-d);padd
   .hero-grid,.pos-grid,.split-grid,.statement-grid{grid-template-columns:1fr}
   .hero-grid{gap:30px}
   .hero h1{font-size:clamp(38px,10.4vw,62px);margin-bottom:24px}
+  /* single column here is wide enough for every headline at full size;
+     the small-phone block below re-applies the fit sizes where needed */
+  .hero h1.headline-long,.hero h1.headline-longest{font-size:clamp(38px,10.4vw,62px)}
   /* longest role ("IT Leadership & Delivery") stays on one line at 320px and up.
      Descender room (mobile only): Montserrat descenders (g, y, j, p, q)
      fall below the line box, and with background-clip:text the gradient
@@ -1314,15 +1402,19 @@ footer{background:var(--navy);color:#fff;border-top:1px solid var(--line-d);padd
   .wrap{padding:0 20px}
   section{padding:54px 0}
   .hero{padding-top:98px}
-  /* phone-only rotator size: the <=900px 7vw size still clipped the
-     longest label ("IT Leadership & Delivery") on a real phone, where
-     device font scaling widens the text beyond desktop metrics. 5.8vw
-     (~17% smaller, 19px floor) leaves a clear safety margin inside the
-     20px-padded column at 320-430px, and text-size-adjust stops the
-     browser inflating it back. Tablet (641-900px) and desktop sizes
-     are unchanged; the em-based descender spacing above scales with
+  /* phone-only rotator size, auto-fit: JS (fitRotator below) measures
+     the longest label ("IT Leadership & Delivery") on the actual
+     device and sets one font size that fills 94% of the 20px-padded
+     column, so the text is as large as the screen allows without
+     ever clipping or wrapping — device font scaling is measured, not
+     guessed. This clamp is only the pre-JS / no-JS fallback: 6.6vw is
+     already ~14% larger than the previous 5.8vw, with a clear safety
+     margin inside the column at 320-430px, and text-size-adjust stops
+     the browser inflating it back. One size for every label (no shift
+     between roles); tablet (641-900px) and desktop sizes are
+     unchanged, and the em-based descender spacing above scales with
      the font, so gradient, speed and layout rhythm are preserved. */
-  .rotator{font-size:clamp(19px,5.8vw,38px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .rotator{font-size:clamp(20px,6.6vw,42px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .hero p.sub{font-size:16px}
   .cta-row{gap:12px}
   .final .btn{font-size:14px;padding:14px 18px}
@@ -1341,6 +1433,12 @@ footer{background:var(--navy);color:#fff;border-top:1px solid var(--line-d);padd
   .tab{font-size:13.5px;padding:12px 6px}
   .foot-grid .brand{font-size:11.5px;letter-spacing:.1em}
   .foot-grid .brand-logo{height:52px}
+}
+/* small phones: the longer rotating headlines get their fit sizes back,
+   so each still holds two lines down to 320px instead of wrapping */
+@media (max-width:430px){
+  .hero h1.headline-long{font-size:clamp(34px,10vw,43px)}
+  .hero h1.headline-longest{font-size:clamp(32px,9.7vw,42px)}
 }
 /* very small phones: brand + Contact pill + hamburger no longer fit one
    line, so Contact lives in the hamburger panel only */
@@ -1442,9 +1540,53 @@ footer{background:var(--navy);color:#fff;border-top:1px solid var(--line-d);padd
       <div class="hero-grid">
         <div>
           <p class="eyebrow">Ciudad Juárez, Mexico</p>
-          <h1>From friction<br>to flow.
+          <h1><span id="hero-headline">From friction<br>to flow.</span>
             <span class="rotator" id="rotator" aria-live="polite">IT Management</span>
           </h1>
+          <script>
+          // Hero headline rotation: each load/refresh randomly shows one of
+          // the four headlines, never the same one twice in a row. This runs
+          // synchronously right after the h1, before the browser paints, so
+          // there is no flash of the default headline. The last shown index
+          // is remembered in localStorage; where storage is unavailable
+          // (private mode, sandboxed preview) it falls back to plain random.
+          (function(){
+            var headlines = [
+              'From friction<br>to flow.',
+              'I improve how<br>work gets done.',
+              'Clear processes.<br>Better systems.',
+              'Turning business<br>friction into flow.'
+            ];
+            // fit classes for the longer options (see .hero h1 rules above)
+            var fitClasses = ['', 'headline-long', 'headline-long', 'headline-longest'];
+            var last = -1;
+            try { last = parseInt(window.localStorage.getItem('heroHeadlineIndex'), 10); } catch (e) {}
+            if (!(last >= 0 && last < headlines.length)) last = -1;
+            // uniform index in [0, n); crypto where available so the pick
+            // is never at the mercy of a seeded Math.random
+            function randomIndex(n){
+              try {
+                var a = new Uint32Array(1);
+                window.crypto.getRandomValues(a);
+                return a[0] % n;
+              } catch (e) {
+                return Math.floor(Math.random() * n);
+              }
+            }
+            var idx;
+            if (last === -1) {
+              idx = randomIndex(headlines.length);
+            } else {
+              // pick uniformly from the other three
+              idx = randomIndex(headlines.length - 1);
+              if (idx >= last) idx++;
+            }
+            try { window.localStorage.setItem('heroHeadlineIndex', String(idx)); } catch (e) {}
+            var headlineEl = document.getElementById('hero-headline');
+            headlineEl.innerHTML = headlines[idx];
+            headlineEl.parentNode.className = fitClasses[idx];
+          })();
+          </script>
           <p class="sub">I improve how work gets done — through process improvement, RPA automation,
             business intelligence and compliance, with honest scope at every step.</p>
           <div class="cta-row">
@@ -1941,10 +2083,10 @@ footer{background:var(--navy);color:#fff;border-top:1px solid var(--line-d);padd
                 <text class="node-lbl k-station-2" x="228" y="102">STANDARDIZE</text>
                 <text class="node-lbl k-station-3" x="228" y="198">AUTOMATE</text>
                 <text class="node-lbl k-station-4" x="112" y="198" text-anchor="end">REPORT</text>
-                <path class="check-mark k-check-1" d="M14 96 l4 4.5 l8 -10.5"/>
-                <path class="check-mark k-check-2" d="M318 96 l4 4.5 l8 -10.5"/>
-                <path class="check-mark k-check-3" d="M295 192 l4 4.5 l8 -10.5"/>
-                <path class="check-mark k-check-4" d="M49 192 l4 4.5 l8 -10.5"/>
+                <path class="check-mark k-check-1" d="M11 96 l4 4.5 l8 -10.5"/>
+                <path class="check-mark k-check-2" d="M321 96 l4 4.5 l8 -10.5"/>
+                <path class="check-mark k-check-3" d="M298 192 l4 4.5 l8 -10.5"/>
+                <path class="check-mark k-check-4" d="M46 192 l4 4.5 l8 -10.5"/>
                 <text class="manual-lbl" x="92" y="152" text-anchor="end">MANUAL</text>
                 <text class="cci-lbl" x="170" y="152" text-anchor="middle">CCI TEAM</text>
                 <g class="k-key-1">
@@ -2000,12 +2142,48 @@ footer{background:var(--navy);color:#fff;border-top:1px solid var(--line-d);padd
         <h2>Tools, with the depth stated honestly.</h2>
       </div>
       <div class="cap-grid">
-        <article class="cap reveal"><h3>Power Automate</h3><p>My main hands-on automation tool for practical, maintainable flows.</p></article>
-        <article class="cap reveal"><h3>Power Platform</h3><p>Apps, flows and data working together to remove manual work.</p></article>
-        <article class="cap reveal"><h3>UiPath</h3><p>Training and small builds. Not production bots — and I will not claim otherwise.</p></article>
-        <article class="cap reveal"><h3>ServiceNow</h3><p>Change discipline and service processes that keep operations controlled.</p></article>
-        <article class="cap reveal"><h3>Business intelligence</h3><p>Reporting that answers real questions and tracks whether change held.</p></article>
-        <article class="cap reveal"><h3>Compliance</h3><p>Audit-ready process and documentation, built in from the start.</p></article>
+        <article class="cap reveal">
+          <h3><button class="cap-toggle" type="button" id="cap-toggle-power-automate" aria-expanded="false" aria-controls="cap-detail-power-automate"><span>Power Automate</span><span class="cap-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button></h3>
+          <p>My main hands-on automation tool for practical, maintainable flows.</p>
+          <div class="cap-detail" id="cap-detail-power-automate"><div class="cap-detail-inner">
+            <p>My primary automation platform. I design, build, test and implement flows that remove manual handoffs — approvals, notifications, data movement between Microsoft 365 tools — with error handling and documentation so the next person can maintain them. The Control Period Justification workflow is one example: a cross-team approval process that went from days to minutes.</p>
+          </div></div>
+        </article>
+        <article class="cap reveal">
+          <h3><button class="cap-toggle" type="button" id="cap-toggle-power-platform" aria-expanded="false" aria-controls="cap-detail-power-platform"><span>Power Platform</span><span class="cap-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button></h3>
+          <p>Apps, flows and data working together to remove manual work.</p>
+          <div class="cap-detail" id="cap-detail-power-platform"><div class="cap-detail-inner">
+            <p>Power Apps for focused business applications, Power Automate for the workflows behind them, and Power BI for visibility — combined where it makes sense, never for its own sake. I rebuilt month-end close tools with Teams, Power Apps and Power BI to consolidate, standardize and automate work across the process.</p>
+          </div></div>
+        </article>
+        <article class="cap reveal">
+          <h3><button class="cap-toggle" type="button" id="cap-toggle-uipath" aria-expanded="false" aria-controls="cap-detail-uipath"><span>UiPath</span><span class="cap-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button></h3>
+          <p>Training and small builds. Not production bots — and I will not claim otherwise.</p>
+          <div class="cap-detail" id="cap-detail-uipath"><div class="cap-detail-inner">
+            <p>Training and small builds only. I understand RPA concepts, process discovery and where attended/unattended automation fits, and I can evaluate automation candidates honestly — but I have not delivered production UiPath bots, and I will not claim otherwise. My hands-on automation delivery is in Power Automate.</p>
+          </div></div>
+        </article>
+        <article class="cap reveal">
+          <h3><button class="cap-toggle" type="button" id="cap-toggle-servicenow" aria-expanded="false" aria-controls="cap-detail-servicenow"><span>ServiceNow</span><span class="cap-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button></h3>
+          <p>Change discipline and service processes that keep operations controlled.</p>
+          <div class="cap-detail" id="cap-detail-servicenow"><div class="cap-detail-inner">
+            <p>Change management discipline in practice: Request for Change activities, control periods, approval coordination across Change, Release and Network teams, and the process governance that keeps production stable while change moves faster.</p>
+          </div></div>
+        </article>
+        <article class="cap reveal">
+          <h3><button class="cap-toggle" type="button" id="cap-toggle-business-intelligence" aria-expanded="false" aria-controls="cap-detail-business-intelligence"><span>Business intelligence</span><span class="cap-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button></h3>
+          <p>Reporting that answers real questions and tracks whether change held.</p>
+          <div class="cap-detail" id="cap-detail-business-intelligence"><div class="cap-detail-inner">
+            <p>Power BI dashboards and shared repositories that replace scattered manual reporting — for example, a single repository for planned application downtime that gave IT support and Finance one visible, trusted source instead of manual tracking.</p>
+          </div></div>
+        </article>
+        <article class="cap reveal">
+          <h3><button class="cap-toggle" type="button" id="cap-toggle-compliance" aria-expanded="false" aria-controls="cap-detail-compliance"><span>Compliance</span><span class="cap-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button></h3>
+          <p>Audit-ready process and documentation, built in from the start.</p>
+          <div class="cap-detail" id="cap-detail-compliance"><div class="cap-detail-inner">
+            <p>Audit-ready documentation, validated claims and controlled change built into delivery from the start — what is in scope, what is out, and where my experience ends, stated plainly before anyone asks.</p>
+          </div></div>
+        </article>
       </div>
     </div>
   </section>
@@ -2188,7 +2366,6 @@ footer{background:var(--navy);color:#fff;border-top:1px solid var(--line-d);padd
         <p class="contact-status" id="contactStatus" role="status" aria-live="polite" hidden></p>
       </form>
       <div class="cta-row">
-        <a class="btn btn-solid" href="mailto:guillermo.vasquez@outlook.com">guillermo.vasquez@outlook.com <span class="arr">→</span></a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/vasquezguillermo/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn btn-ghost" href="https://guillermovasquez.github.io/website_portfolio/" target="_blank" rel="noopener">Existing portfolio</a>
       </div>
@@ -2283,6 +2460,40 @@ window.addEventListener('resize', function(){
 // rotating hero role
 var roles = ['IT Management','IT Leadership & Delivery','Business Analysis','Project Management','Automation & AI','Data & Governance','Tech Transformation'];
 var rotator = document.getElementById('rotator'), ri = 0;
+// phone auto-fit (<=640px only): measure the longest label at 100px in
+// a hidden clone on this device, then set a single font size that
+// fills 94% of the column — as large as the screen allows, never
+// clipped or wrapped, same size for every label so nothing shifts
+// between roles. Above 640px the inline size is cleared and the
+// tablet/desktop CSS sizes apply exactly as before.
+function fitRotator(){
+  if (window.innerWidth > 640) { rotator.style.fontSize = ''; return; }
+  var longest = roles.reduce(function(a, b){ return b.length > a.length ? b : a; });
+  var probe = document.createElement('span');
+  probe.className = 'rotator';
+  probe.setAttribute('aria-hidden', 'true');
+  probe.textContent = longest;
+  probe.style.cssText = 'position:absolute;visibility:hidden;width:auto;height:auto;' +
+    'padding:0;margin:0;white-space:nowrap;font-size:100px;pointer-events:none';
+  rotator.parentNode.appendChild(probe);
+  var w100 = probe.getBoundingClientRect().width;
+  probe.remove();
+  if (!w100) return;
+  // letter-spacing is inherited as a fixed px value, so it does not
+  // scale with font-size; solve width(F) = (w100 - ls) * F/100 + ls
+  var ls = (parseFloat(getComputedStyle(rotator).letterSpacing) || 0) * longest.length;
+  var target = rotator.clientWidth * 0.94;
+  var size = 100 * (target - ls) / (w100 - ls);
+  size = Math.max(19, Math.min(45, size));
+  rotator.style.fontSize = size.toFixed(2) + 'px';
+}
+fitRotator();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitRotator);
+var fitTimer;
+window.addEventListener('resize', function(){
+  clearTimeout(fitTimer);
+  fitTimer = setTimeout(fitRotator, 120);
+});
 var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!reduced) {
   setInterval(function(){
@@ -2383,6 +2594,31 @@ caseToggle.addEventListener('click', function(){
   var open = caseToggle.getAttribute('aria-expanded') === 'true';
   caseToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
   caseMore.hidden = open;
+});
+
+// expandable capability cards: one open at a time, so the grid stays
+// compact and rows never stack tall empty cards. The title is a native
+// button, so Enter/Space fire a click that bubbles to the card handler
+// below — one handler, one toggle, aria-expanded kept in sync. A click
+// that ends a text selection inside the card does not toggle it, so the
+// detailed text stays selectable.
+var capCards = Array.prototype.slice.call(document.querySelectorAll('.cap'));
+function setCap(card, open){
+  card.classList.toggle('is-open', open);
+  card.querySelector('.cap-toggle')
+    .setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+capCards.forEach(function(card){
+  card.addEventListener('click', function(){
+    var selection = window.getSelection();
+    if (selection && !selection.isCollapsed &&
+        card.contains(selection.anchorNode)) return;
+    var willOpen = !card.classList.contains('is-open');
+    capCards.forEach(function(other){
+      if (other !== card) setCap(other, false);
+    });
+    setCap(card, willOpen);
+  });
 });
 
 // process tabs: the five panels are stacked in one grid cell (see
