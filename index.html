@@ -2717,7 +2717,7 @@ footer{background:var(--navy);color:#fff;border-top:1px solid var(--line-d);padd
       <span>Built with <strong><em>iLL</em></strong> — Assistant to Guillermo</span>
     </div>
     <div class="foot-base">
-      <span>© 2026 Guillermo Vásquez · Ciudad Juárez, México.</span>
+      <span>© <span id="copyrightYear">2026</span> Guillermo Vásquez · Ciudad Juárez, México.</span>
       <span>People. Process. Purpose.</span>
     </div>
   </div>
@@ -3055,22 +3055,46 @@ capCards.forEach(function(card){
 // instantly while still off-screen, so expanding the card cannot
 // shift the landing spot mid-scroll. Focus moves to the card's
 // toggle so keyboard and screen-reader visitors land on the
-// opened card too.
+// opened card too — but only once the scroll has settled, because
+// focusing mid-scroll can cancel the smooth scroll or pull the
+// page down to the card, past the section heading.
+//
+// This handler is authoritative for the deep link, on the exported
+// live site as well as in preview: it intercepts the click in the
+// capture phase (before any other click handler, generic anchor
+// handler included, can act on the #cap-… href), suppresses the
+// native hash jump by writing the hash with replaceState (which
+// never scrolls), and once the scroll settles it verifies the
+// section top is where it should be — if anything moved the
+// landing (a focus scroll, a layout shift from lazy media above,
+// a native jump), it re-lands at the section beginning. A wheel,
+// touch or key press during the scroll counts as the visitor
+// taking over: no correction and no focus move then. At mobile
+// widths (<=900px) this handler steps aside and the separate
+// mobile handler below lands on the card itself instead.
 var capGrid = document.querySelector('.cap-grid');
 var capSection = document.getElementById('capabilities');
 var capLandTimer = null, capClearTimer = null;
-function openCapCard(card, opts){
-  opts = opts || {};
-  capGrid.classList.add('cap-instant');
-  capCards.forEach(function(other){ setCap(other, other === card); });
-  card.classList.add('in'); // reveal at final position before measuring
-  void card.offsetHeight;
-  capGrid.classList.remove('cap-instant');
-  var headerH = header ? header.offsetHeight : 0;
+var capPending = null, capSettleTimer = null;
+function capHeaderH(){ return header ? header.offsetHeight : 0; }
+function capLandingY(){
   var sectionTop = capSection.getBoundingClientRect().top + window.scrollY;
-  var y = sectionTop - headerH;
-  window.scrollTo({top: Math.max(0, y), behavior: opts.behavior || 'auto'});
-  if (opts.focus) card.querySelector('.cap-toggle').focus({preventScroll: true});
+  return Math.max(0, sectionTop - capHeaderH());
+}
+function capScrollTo(y, behavior){
+  if (behavior === 'smooth') {
+    window.scrollTo({top: y, behavior: 'smooth'});
+  } else {
+    // behavior:'auto' would inherit the page's CSS smooth scrolling;
+    // an instant landing must opt out of it explicitly
+    var root = document.documentElement;
+    var previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, y);
+    root.style.scrollBehavior = previous;
+  }
+}
+function capHighlight(card, delay){
   window.clearTimeout(capLandTimer);
   window.clearTimeout(capClearTimer);
   capCards.forEach(function(other){ other.classList.remove('cap-landed'); });
@@ -3079,26 +3103,137 @@ function openCapCard(card, opts){
     capClearTimer = window.setTimeout(function(){
       card.classList.remove('cap-landed');
     }, 2000);
-  }, opts.highlightDelay || 0);
+  }, delay || 0);
 }
-document.querySelectorAll('[data-cap-target]').forEach(function(link){
-  link.addEventListener('click', function(ev){
-    var card = document.getElementById('cap-' + link.getAttribute('data-cap-target'));
-    if (!card) return; // no match: fall through to the plain anchor
-    ev.preventDefault();
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    openCapCard(card, {
-      behavior: reduceMotion ? 'auto' : 'smooth',
-      focus: true,
-      highlightDelay: reduceMotion ? 0 : 600
-    });
+function openCapCard(card, opts){
+  opts = opts || {};
+  capGrid.classList.add('cap-instant');
+  capCards.forEach(function(other){ setCap(other, other === card); });
+  card.classList.add('in'); // reveal at final position before measuring
+  void card.offsetHeight;
+  capGrid.classList.remove('cap-instant');
+  capScrollTo(capLandingY(), opts.behavior || 'auto');
+  capHighlight(card, opts.highlightDelay || 0);
+  if (opts.verify) watchCapLanding(card, opts);
+  else if (opts.focus)
+    card.querySelector('.cap-toggle').focus({preventScroll: true});
+}
+function watchCapLanding(card, opts){
+  window.clearTimeout(capSettleTimer);
+  var state = {
+    card: card, interrupted: false, done: false, attempts: 0,
+    lastY: window.scrollY, lastMove: Date.now(), started: Date.now()
+  };
+  capPending = state;
+  function interrupt(){ state.interrupted = true; }
+  window.addEventListener('wheel', interrupt, {passive: true});
+  window.addEventListener('touchstart', interrupt, {passive: true});
+  window.addEventListener('keydown', interrupt);
+  function cleanup(){
+    window.clearTimeout(capSettleTimer);
+    window.removeEventListener('wheel', interrupt);
+    window.removeEventListener('touchstart', interrupt);
+    window.removeEventListener('keydown', interrupt);
+    window.removeEventListener('scrollend', settle);
+  }
+  function finish(){
+    cleanup();
+    if (opts.focus && !state.interrupted) {
+      card.querySelector('.cap-toggle').focus({preventScroll: true});
+      // a browser that ignores preventScroll would pull the page to
+      // the card here; put the section beginning back in view
+      window.requestAnimationFrame(function(){
+        if (!state.interrupted &&
+            Math.abs(capSection.getBoundingClientRect().top -
+              capHeaderH()) > 4)
+          capScrollTo(capLandingY(), 'auto');
+      });
+    }
+  }
+  function settle(){
+    if (state.done || capPending !== state) return;
+    state.done = true;
+    if (!card.classList.contains('is-open')) {
+      capGrid.classList.add('cap-instant');
+      capCards.forEach(function(other){ setCap(other, other === card); });
+      void card.offsetHeight;
+      capGrid.classList.remove('cap-instant');
+    }
+    var landed = Math.abs(
+      capSection.getBoundingClientRect().top - capHeaderH()) <= 4;
+    if (!landed && !state.interrupted && state.attempts < 2) {
+      // the scroll did not stop at the section beginning:
+      // re-land there (recomputed, so layout shifts are absorbed)
+      // and verify again
+      state.attempts++;
+      state.done = false;
+      state.started = Date.now();
+      state.lastY = window.scrollY;
+      state.lastMove = Date.now();
+      capScrollTo(capLandingY(), opts.behavior || 'auto');
+      capHighlight(card, opts.highlightDelay || 0);
+      capSettleTimer = window.setTimeout(check, 90);
+      return;
+    }
+    finish();
+  }
+  function check(){
+    if (state.done || capPending !== state) return;
+    var now = Date.now(), y = window.scrollY;
+    if (y !== state.lastY) { state.lastY = y; state.lastMove = now; }
+    var stillFor = now - state.lastMove;
+    var elapsed = now - state.started;
+    // settled: position stable briefly (after the scroll had a
+    // chance to start), or the wait has run long enough
+    if ((elapsed > 350 && stillFor > 140) || elapsed > 2600) settle();
+    else capSettleTimer = window.setTimeout(check, 90);
+  }
+  window.addEventListener('scrollend', settle);
+  capSettleTimer = window.setTimeout(check, 90);
+}
+function capDeepLink(card, target){
+  // record the deep link in the URL without the native hash jump
+  try { window.history.replaceState(null, '', '#cap-' + target); }
+  catch (e) { /* sandboxed preview: landing still applies */ }
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  openCapCard(card, {
+    behavior: reduceMotion ? 'auto' : 'smooth',
+    focus: true,
+    verify: true,
+    highlightDelay: reduceMotion ? 0 : 600
   });
-});
-// a shared #cap-… link opens its card on arrival, same landing
-if (window.location.hash.indexOf('#cap-') === 0) {
-  var hashCard = document.getElementById(window.location.hash.slice(1));
-  if (hashCard && hashCard.classList.contains('cap')) openCapCard(hashCard, {});
 }
+document.addEventListener('click', function(ev){
+  if (window.matchMedia('(max-width: 900px)').matches) return; // mobile handler below
+  if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey)
+    return; // modified click: let the browser open the link its way
+  var link = ev.target && ev.target.closest ?
+    ev.target.closest('[data-cap-target]') : null;
+  if (!link) return;
+  var target = link.getAttribute('data-cap-target');
+  var card = document.getElementById('cap-' + target);
+  if (!card) return; // no match: fall through to the plain anchor
+  ev.preventDefault();
+  ev.stopPropagation();
+  ev.stopImmediatePropagation();
+  capDeepLink(card, target);
+}, true);
+// a shared #cap-… link opens its card on arrival, same landing;
+// a later hash change to a card (native jump included) re-lands
+// at the section beginning too
+function openCapFromHash(){
+  if (window.location.hash.indexOf('#cap-') !== 0) return;
+  var card = document.getElementById(window.location.hash.slice(1));
+  if (card && card.classList.contains('cap')) openCapCard(card, {});
+}
+openCapFromHash();
+window.addEventListener('hashchange', function(){
+  if (window.matchMedia('(max-width: 900px)').matches) return; // mobile handler below
+  if (window.location.hash.indexOf('#cap-') !== 0) return;
+  var card = document.getElementById(window.location.hash.slice(1));
+  if (card && card.classList.contains('cap'))
+    capDeepLink(card, window.location.hash.slice(5));
+});
 
 // process tabs: the five panels are stacked in one grid cell (see
 // .panel-stack), so selecting a step only toggles which one is visible —
@@ -3192,7 +3327,8 @@ contactForm.addEventListener('submit', function(ev){
 // otherwise expand below the fold. This is a separate,
 // self-contained handler so the mobile deep link still works even
 // if something above fails on a phone, and it intercepts the tap in
-// the capture phase so the desktop handler above never double-runs.
+// the capture phase, authoritatively: no other click handler and
+// no native #cap-… hash jump can override the card landing.
 // Above 900px it returns immediately and desktop behavior (landing
 // at the section top) is exactly as before. Design and animation
 // are preserved: the accordion settles instantly off-screen, the
@@ -3291,14 +3427,20 @@ contactForm.addEventListener('submit', function(ev){
 
   document.addEventListener('click', function(ev){
     if (!mobileQuery.matches) return; // desktop: handler above, untouched
+    if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey)
+      return; // modified click: let the browser open the link its way
     var link = ev.target && ev.target.closest ?
       ev.target.closest('[data-cap-target]') : null;
     if (!link) return;
-    var card = document.getElementById(
-      'cap-' + link.getAttribute('data-cap-target'));
+    var target = link.getAttribute('data-cap-target');
+    var card = document.getElementById('cap-' + target);
     if (!card) return; // no match: fall through to the plain anchor
     ev.preventDefault();
     ev.stopPropagation();
+    ev.stopImmediatePropagation();
+    // record the deep link in the URL without the native hash jump
+    try { window.history.replaceState(null, '', '#cap-' + target); }
+    catch (e) { /* sandboxed preview: landing still applies */ }
     var reduceMotion =
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     openCard(card, {
@@ -3339,8 +3481,29 @@ contactForm.addEventListener('submit', function(ev){
     });
   });
 })();
+</script>
+<script>
+// Footer copyright year: always the visitor's current local year,
+// so it rolls over on its own each January 1 (2027, 2028, …)
+// with no edit needed. The year written in the markup is only the
+// no-JavaScript fallback. A page left open across New Year updates
+// in place: the timer re-checks at the next local midnight at the
+// latest (daily chunks, since a full year exceeds the setTimeout
+// limit) and sooner when January 1 is near.
+(function(){
+  var yearEl = document.getElementById('copyrightYear');
+  if (!yearEl) return;
+  function updateYear(){
+    var now = new Date();
+    yearEl.textContent = now.getFullYear();
+    var nextYear = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 1);
+    var delay = Math.min(nextYear - now, 24 * 60 * 60 * 1000);
+    window.setTimeout(updateYear, Math.max(delay, 1000));
+  }
+  updateYear();
+})();
 
-document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');e.preventDefault();if(typeof setMenu==='function')setMenu(false);if(id==='#top'||!document.querySelector(id)){window.scrollTo({top:0,behavior:'smooth'});}else{var y=document.querySelector(id).getBoundingClientRect().top+window.scrollY-64;window.scrollTo({top:y,behavior:'smooth'});}history.replaceState(null,'',id);});});
+document.querySelectorAll('a[href^="#"]:not([data-cap-target])').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');e.preventDefault();if(typeof setMenu==='function')setMenu(false);if(id==='#top'||!document.querySelector(id)){window.scrollTo({top:0,behavior:'smooth'});}else{var y=document.querySelector(id).getBoundingClientRect().top+window.scrollY-64;window.scrollTo({top:y,behavior:'smooth'});}history.replaceState(null,'',id);});});
 </script>
 </body>
 </html>
