@@ -88,22 +88,22 @@ nav.main a{position:relative;text-decoration:none;font-size:14px;font-weight:500
   transition:color .25s,opacity .25s}
 nav.main a:hover{opacity:1;color:var(--cyan-text)}
 /* scrollspy highlight, as in the original portfolio: the menu item
-   for the section currently in view lights up — cyan #46d8fe on the
-   dark transparent header, purple #86a2fe on the scrolled white
-   glass. Highlight color only, no underline.
+   for the section currently in view lights up — approved cyan
+   #46d8fe in both header states (dark transparent header and
+   scrolled white glass). Highlight color only, no underline.
    .is-active is set by the header script. */
 nav.main a.is-active{opacity:1;color:var(--cyan-text)}
-header.scrolled nav.main a.is-active{color:var(--purple-text)}
+header.scrolled nav.main a.is-active{color:var(--cyan-text)}
 /* active-section arrow (desktop nav only — nav.main is hidden on
    mobile, and the Contact pill is a separate element): a small
-   triangle in the approved cyan #46D8FE sitting in the gap to the
+   triangle in the approved purple #86A2FE sitting in the gap to the
    left of the active item, fading/sliding in as the scrollspy moves
    .is-active from item to item. Absolutely positioned, so it never
-   shifts the menu layout; cyan in both header states, even where
-   the active label itself turns purple on the white glass. */
+   shifts the menu layout; purple in both header states, while the
+   active label itself is cyan. */
 nav.main a::before{content:"";position:absolute;left:-14px;top:50%;width:0;height:0;
   border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;
-  border-left:7px solid var(--cyan-text);opacity:0;pointer-events:none;
+  border-left:7px solid var(--purple-text);opacity:0;pointer-events:none;
   transform:translateY(-50%) translateX(-5px);
   transition:opacity .25s ease,transform .25s ease}
 nav.main a.is-active::before{opacity:1;transform:translateY(-50%) translateX(0)}
@@ -115,7 +115,7 @@ header.scrolled nav.main a:hover{color:var(--cyan-text)}
 .contact-pill:hover{background:var(--cyan)}
 header.scrolled{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 header.scrolled .contact-pill{background:var(--navy);color:#fff}
-header.scrolled .contact-pill:hover{background:var(--violet)}
+header.scrolled .contact-pill:hover{background:var(--cyan)}
 /* social icons: second right-aligned row inside the fixed header,
    directly below the nav menu. Button/icon size, radius and gap match
    Guillermo's original portfolio exactly (27x27, 13px icon, 7px radius,
@@ -265,8 +265,8 @@ header.scrolled .header-social .social-btn:hover{color:var(--purple-text);
 .rows a{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;
   padding:16px 2px;border-bottom:1px solid var(--line);font-weight:500;font-size:15px;min-height:52px}
 .rows a .arr{color:var(--gray);transition:transform .2s,color .2s}
-.rows a:hover{color:var(--purple-text)}
-.rows a:hover .arr{transform:translateX(5px);color:var(--purple-text)}
+.rows a:hover{color:var(--cyan-text)}
+.rows a:hover .arr{transform:translateX(5px);color:var(--cyan-text)}
 .rows a:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:4px}
 
 /* proof */
@@ -292,6 +292,13 @@ header.scrolled .header-social .social-btn:hover{color:var(--purple-text);
   radial-gradient(680px 420px at 2% 100%,rgba(70,216,254,.14),transparent 60%),var(--navy);
   color:#fff;--mint:#65e6b4;--amber:#f5b04c}
 .stories .wrap{position:relative;z-index:1}
+/* the diagrams' infinite animations are paused while the section is
+   off-screen (script toggles .anim-paused): left running, they keep
+   repainting for the rest of the page and scrolling below them —
+   Principles through Contact — stutters on phones. Pausing keeps
+   their phase, so they resume where they left off. */
+.stories.anim-paused *,.stories.anim-paused *::before,
+.stories.anim-paused *::after{animation-play-state:paused !important}
 .stories-head{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,72px);align-items:end}
 .stories-head .eyebrow{margin-bottom:7px}
 .stories-head h2{font-size:clamp(29px,3.4vw,42px);line-height:1.05;margin:0}
@@ -417,9 +424,10 @@ header.scrolled .header-social .social-btn:hover{color:var(--purple-text);
   100%{border-color:var(--mint);color:var(--mint)}}
 
 /* downtime + MEC diagrams: collaborator-refined concepts, one shared
-   10s loop each. Base (unanimated) state = completed state, which is
-   also the reduced-motion rendering. Motion is transform / opacity /
-   stroke-dashoffset only; animations run only while the section is in
+   loop each (12.5s story 02, 11.5s story 03). Base (unanimated) state =
+   completed state, which is also the reduced-motion rendering.
+   Motion is transform / opacity / stroke-dashoffset only; animations
+   run only while the section is in
    view and the panel is the selected tab. */
 .art2,.art3{padding:12px 16px}
 .art-svg{display:block;width:100%;height:auto}
@@ -466,7 +474,7 @@ header.scrolled .header-social .social-btn:hover{color:var(--purple-text);
   stroke-linejoin:round;opacity:1;transform-box:fill-box;transform-origin:center}
 .no-clash{opacity:1}
 
-.stories.inview .story-panel:not([hidden]) .k-hop2{animation:kHop2 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-hop2{animation:kHop2 12.5s ease-in-out infinite}
 @keyframes kHop2{
   0%{transform:translate(0,0);opacity:0}3%{transform:translate(0,0);opacity:1}
   5.5%{transform:translate(0,0);opacity:1}
@@ -474,10 +482,10 @@ header.scrolled .header-social .social-btn:hover{color:var(--purple-text);
   10%{transform:translate(var(--hx1),var(--hy1));opacity:1}
   12%{transform:translate(var(--hx2),var(--hy2));opacity:1}
   13.5%,100%{transform:translate(var(--hx2),var(--hy2));opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-hop-path{animation:kHopPath 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-hop-path{animation:kHopPath 12.5s ease-in-out infinite}
 @keyframes kHopPath{0%,11%{opacity:.55}16%,92%{opacity:0}97%,100%{opacity:.55}}
 .stories.inview .story-panel:not([hidden]) .k-converge{
-  animation:kConverge 10s ease-in-out infinite;animation-delay:calc(var(--d,0s) - 10s)}
+  animation:kConverge 12.5s ease-in-out infinite;animation-delay:calc(var(--d,0s) - 12.5s)}
 @keyframes kConverge{
   0%,11%{transform:translate(0,0);opacity:0}
   13%{transform:translate(calc(var(--dx)*.07),calc(var(--dy)*.07));opacity:1}
@@ -486,13 +494,13 @@ header.scrolled .header-social .social-btn:hover{color:var(--purple-text);
   28.2%{transform:translate(var(--dx),var(--dy));opacity:1}
   30%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
 .stories.inview .story-panel:not([hidden]) .k-input{
-  animation:kInput 10s ease-in-out infinite;animation-delay:calc(var(--d,0s) - 10s)}
+  animation:kInput 12.5s ease-in-out infinite;animation-delay:calc(var(--d,0s) - 12.5s)}
 @keyframes kInput{0%,12%{opacity:1}20%,96%{opacity:.45}100%{opacity:1}}
 /* gained layers appear with each arrival, then fade together at reset
    (fade stops compensate each layer's phase delay) */
 .stories.inview .story-panel:not([hidden]) .k-layer{
-  animation-duration:10s;animation-timing-function:ease-in-out;
-  animation-iteration-count:infinite;animation-delay:calc(var(--d,0s) - 10s)}
+  animation-duration:12.5s;animation-timing-function:ease-in-out;
+  animation-iteration-count:infinite;animation-delay:calc(var(--d,0s) - 12.5s)}
 .stories.inview .story-panel:not([hidden]) .k-layer-2{animation-name:kLayer2}
 .stories.inview .story-panel:not([hidden]) .k-layer-3{animation-name:kLayer3}
 .stories.inview .story-panel:not([hidden]) .k-layer-4{animation-name:kLayer4}
@@ -501,20 +509,25 @@ header.scrolled .header-social .social-btn:hover{color:var(--purple-text);
 @keyframes kLayer3{0%,27%{opacity:0}30%,87.6%{opacity:1}92.6%,100%{opacity:0}}
 @keyframes kLayer4{0%,27%{opacity:0}30%,85.4%{opacity:1}90.4%,100%{opacity:0}}
 @keyframes kLayer5{0%,27%{opacity:0}30%,83.2%{opacity:1}88.2%,100%{opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-repo-ring{animation:kRepoRing 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-repo-ring{animation:kRepoRing 12.5s ease-in-out infinite}
 @keyframes kRepoRing{0%,36%{opacity:.25}41%,92%{opacity:1}97%,100%{opacity:.25}}
-/* connected readout, 10s loop: stillness to 4.5s, trunk 4.5-4.9,
-   spine 4.9-5.2, branches Planned 5.2-6.1 / Core 5.6-6.5 /
-   Finance 6.1-7.5 (extra time in its check landing), protected zone
-   and dimming 7.55-8.0, hold 8.0-9.2, forward reset 9.2-10. Head-dots
-   are twin paths sharing each branch's timing, so the dot is always
-   the true leading edge of its line. Each drawn line and head-dot also
-   carries a second, opacity-only animation (the *Fade keyframes,
-   listed last so it wins for opacity): the dashoffset motion is
-   unchanged, but tips fade in over ~120ms and head-dots fade out over
-   ~180ms instead of popping in a single frame. The same treatment
-   softens story 03's ring closers, sweep and support spokes. */
-.stories.inview .story-panel:not([hidden]) .k-trunk{animation:kTrunk 10s cubic-bezier(.45,.05,.35,1) infinite,kTrunkFade 10s ease-in-out infinite}
+/* connected readout, 12.5s loop (25% slower than the original 10s;
+   keyframe percentages unchanged, phase delays scaled to match):
+   stillness to 5.625s, trunk 5.625-6.125, spine 6.125-6.5, branches
+   Planned 6.5-7.625 / Core 7.0-8.125 / Finance 7.625-9.1875,
+   protected zone and dimming 9.4375-10.0, hold 10.0-11.5, forward
+   reset 11.5-12.5. Head-dots are twin paths sharing each branch's
+   timing, so the dot is always the true leading edge of its line.
+   Each drawn line and head-dot also carries a second, opacity-only
+   animation (the *Fade keyframes, listed last so it wins for
+   opacity): the dashoffset motion is unchanged, but tips fade in
+   over ~150ms and head-dots fade out over ~225ms instead of popping
+   in a single frame. The same treatment
+   softens story 03's ring closers, sweep and support spokes. Each
+   branch (and its head-dot) draws in a single keyframe segment like
+   the others: intermediate stops restart the easing at each join,
+   which read as the Finance line jumping twice near its check. */
+.stories.inview .story-panel:not([hidden]) .k-trunk{animation:kTrunk 12.5s cubic-bezier(.45,.05,.35,1) infinite,kTrunkFade 12.5s ease-in-out infinite}
 @keyframes kTrunk{
   0%,45%{stroke-dashoffset:100;opacity:0}
   45.3%{stroke-dashoffset:96;opacity:1}
@@ -523,14 +536,14 @@ header.scrolled .header-social .social-btn:hover{color:var(--purple-text);
   97%{stroke-dashoffset:0;opacity:0}
   100%{stroke-dashoffset:100;opacity:0}}
 @keyframes kTrunkFade{0%,45%{opacity:0}46.2%,75%{opacity:1}80%,92%{opacity:.5}97%,100%{opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-trunk-head{animation:kTrunkHead 10s cubic-bezier(.45,.05,.35,1) infinite,kTrunkHeadFade 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-trunk-head{animation:kTrunkHead 12.5s cubic-bezier(.45,.05,.35,1) infinite,kTrunkHeadFade 12.5s ease-in-out infinite}
 @keyframes kTrunkHead{
   0%,45%{stroke-dashoffset:0;opacity:0}
   45.3%{stroke-dashoffset:-4;opacity:1}
   49%{stroke-dashoffset:-100;opacity:1}
   49.3%,100%{stroke-dashoffset:-100;opacity:0}}
 @keyframes kTrunkHeadFade{0%,45%{opacity:0}46.2%,49%{opacity:1}50.8%,100%{opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-spine{animation:kSpine 10s linear infinite,kSpineFade 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-spine{animation:kSpine 12.5s linear infinite,kSpineFade 12.5s ease-in-out infinite}
 @keyframes kSpine{
   0%,49%{stroke-dashoffset:100;opacity:0}
   49.3%{stroke-dashoffset:94;opacity:1}
@@ -539,111 +552,107 @@ header.scrolled .header-social .social-btn:hover{color:var(--purple-text);
   97%{stroke-dashoffset:0;opacity:0}
   100%{stroke-dashoffset:100;opacity:0}}
 @keyframes kSpineFade{0%,49%{opacity:0}50.2%,75%{opacity:1}80%,92%{opacity:.35}97%,100%{opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-branch-planned{animation:kBranchPlanned 10s cubic-bezier(.3,.6,.35,1) infinite,kBranchPlannedFade 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-branch-planned{animation:kBranchPlanned 12.5s cubic-bezier(.3,.6,.35,1) infinite,kBranchPlannedFade 12.5s ease-in-out infinite}
 @keyframes kBranchPlanned{
   0%,52%{stroke-dashoffset:100;opacity:0}
   52.3%{stroke-dashoffset:96;opacity:1}
   61%,75%{stroke-dashoffset:0;opacity:1}
   80%,92%{stroke-dashoffset:0;opacity:.35}
   97%,100%{stroke-dashoffset:0;opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-branch-core{animation:kBranchCore 10s cubic-bezier(.3,.6,.35,1) infinite,kBranchCoreFade 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-branch-core{animation:kBranchCore 12.5s cubic-bezier(.3,.6,.35,1) infinite,kBranchCoreFade 12.5s ease-in-out infinite}
 @keyframes kBranchCore{
   0%,56%{stroke-dashoffset:100;opacity:0}
   56.3%{stroke-dashoffset:96;opacity:1}
   65%,75%{stroke-dashoffset:0;opacity:1}
   80%,92%{stroke-dashoffset:0;opacity:.35}
   97%,100%{stroke-dashoffset:0;opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-branch-finance{animation:kBranchFinance 10s cubic-bezier(.3,.6,.35,1) infinite,kBranchFinanceFade 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-branch-finance{animation:kBranchFinance 12.5s cubic-bezier(.3,.6,.35,1) infinite,kBranchFinanceFade 12.5s ease-in-out infinite}
 @keyframes kBranchFinance{
   0%,61%{stroke-dashoffset:100;opacity:0}
   61.3%{stroke-dashoffset:96;opacity:1}
-  68.5%{stroke-dashoffset:17;opacity:1}
-  71.5%{stroke-dashoffset:11;opacity:1}
   73.5%,75%{stroke-dashoffset:0;opacity:1}
   80%,92%{stroke-dashoffset:0;opacity:.35}
   97%,100%{stroke-dashoffset:0;opacity:0}}
 @keyframes kBranchPlannedFade{0%,52%{opacity:0}53.2%,75%{opacity:1}80%,92%{opacity:.35}97%,100%{opacity:0}}
 @keyframes kBranchCoreFade{0%,56%{opacity:0}57.2%,75%{opacity:1}80%,92%{opacity:.35}97%,100%{opacity:0}}
 @keyframes kBranchFinanceFade{0%,61%{opacity:0}62.2%,75%{opacity:1}80%,92%{opacity:.35}97%,100%{opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-head-planned{animation:kHeadPlanned 10s cubic-bezier(.3,.6,.35,1) infinite,kHeadPlannedFade 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-head-planned{animation:kHeadPlanned 12.5s cubic-bezier(.3,.6,.35,1) infinite,kHeadPlannedFade 12.5s ease-in-out infinite}
 @keyframes kHeadPlanned{
   0%,52%{stroke-dashoffset:0;opacity:0}
   52.3%{stroke-dashoffset:-4;opacity:1}
   61%{stroke-dashoffset:-100;opacity:1}
   61.3%,100%{stroke-dashoffset:-100;opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-head-core{animation:kHeadCore 10s cubic-bezier(.3,.6,.35,1) infinite,kHeadCoreFade 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-head-core{animation:kHeadCore 12.5s cubic-bezier(.3,.6,.35,1) infinite,kHeadCoreFade 12.5s ease-in-out infinite}
 @keyframes kHeadCore{
   0%,56%{stroke-dashoffset:0;opacity:0}
   56.3%{stroke-dashoffset:-4;opacity:1}
   65%{stroke-dashoffset:-100;opacity:1}
   65.3%,100%{stroke-dashoffset:-100;opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-head-finance{animation:kHeadFinance 10s cubic-bezier(.3,.6,.35,1) infinite,kHeadFinanceFade 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-head-finance{animation:kHeadFinance 12.5s cubic-bezier(.3,.6,.35,1) infinite,kHeadFinanceFade 12.5s ease-in-out infinite}
 @keyframes kHeadFinance{
   0%,61%{stroke-dashoffset:0;opacity:0}
   61.3%{stroke-dashoffset:-4;opacity:1}
-  68.5%{stroke-dashoffset:-83;opacity:1}
-  71.5%{stroke-dashoffset:-89;opacity:1}
   73.5%,75%{stroke-dashoffset:-100;opacity:1}
   75.3%,100%{stroke-dashoffset:-100;opacity:0}}
 @keyframes kHeadPlannedFade{0%,52%{opacity:0}53.2%,61%{opacity:1}62.8%,100%{opacity:0}}
 @keyframes kHeadCoreFade{0%,56%{opacity:0}57.2%,65%{opacity:1}66.8%,100%{opacity:0}}
 @keyframes kHeadFinanceFade{0%,61%{opacity:0}62.2%,75%{opacity:1}76.8%,100%{opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-mint-planned{animation:kMintPlanned 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-mint-planned{animation:kMintPlanned 12.5s ease-in-out infinite}
 @keyframes kMintPlanned{
   0%,61%{stroke-dashoffset:0;opacity:0}
   64%,92%{stroke-dashoffset:0;opacity:1}
   98.5%{stroke-dashoffset:-100;opacity:1}
   99%,100%{stroke-dashoffset:-100;opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-mint-core{animation:kMintCore 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-mint-core{animation:kMintCore 12.5s ease-in-out infinite}
 @keyframes kMintCore{
   0%,65%{stroke-dashoffset:0;opacity:0}
   68%,92%{stroke-dashoffset:0;opacity:1}
   98.5%{stroke-dashoffset:-100;opacity:1}
   99%,100%{stroke-dashoffset:-100;opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-mint-finance{animation:kMintFinance 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-mint-finance{animation:kMintFinance 12.5s ease-in-out infinite}
 @keyframes kMintFinance{
   0%,75%{stroke-dashoffset:0;opacity:0}
   78%,92%{stroke-dashoffset:0;opacity:1}
   98.5%{stroke-dashoffset:-100;opacity:1}
   99%,100%{stroke-dashoffset:-100;opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-label-planned{animation:kLabelPlanned 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-label-planned{animation:kLabelPlanned 12.5s ease-in-out infinite}
 @keyframes kLabelPlanned{0%,61%{opacity:.55}64%,92%{opacity:1}97%,100%{opacity:.55}}
-.stories.inview .story-panel:not([hidden]) .k-label-core{animation:kLabelCore 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-label-core{animation:kLabelCore 12.5s ease-in-out infinite}
 @keyframes kLabelCore{0%,65%{opacity:.55}68%,92%{opacity:1}97%,100%{opacity:.55}}
-.stories.inview .story-panel:not([hidden]) .k-label-finance{animation:kLabelFinance 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-label-finance{animation:kLabelFinance 12.5s ease-in-out infinite}
 @keyframes kLabelFinance{0%,75%{opacity:.55}78%,92%{opacity:1}97%,100%{opacity:.55}}
-.stories.inview .story-panel:not([hidden]) .k-solder-planned{animation:kSolderPlanned 10s ease-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-solder-planned{animation:kSolderPlanned 12.5s ease-out infinite}
 @keyframes kSolderPlanned{
   0%,52%{transform:scale(0);opacity:0}
   54.8%,75%{transform:scale(1);opacity:1}
   80%,92%{transform:scale(1);opacity:.6}
   97%,100%{transform:scale(1);opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-solder-core{animation:kSolderCore 10s ease-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-solder-core{animation:kSolderCore 12.5s ease-out infinite}
 @keyframes kSolderCore{
   0%,56%{transform:scale(0);opacity:0}
   58.8%,75%{transform:scale(1);opacity:1}
   80%,92%{transform:scale(1);opacity:.6}
   97%,100%{transform:scale(1);opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-solder-finance{animation:kSolderFinance 10s ease-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-solder-finance{animation:kSolderFinance 12.5s ease-out infinite}
 @keyframes kSolderFinance{
   0%,61%{transform:scale(0);opacity:0}
   63.8%,75%{transform:scale(1);opacity:1}
   80%,92%{transform:scale(1);opacity:.6}
   97%,100%{transform:scale(1);opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-zone{animation:kZone 10s ease-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-zone{animation:kZone 12.5s ease-out infinite}
 @keyframes kZone{
   0%,75.5%{transform:scale(.99);opacity:0}
   80%,92%{transform:scale(1);opacity:1}
   97%,100%{transform:scale(.99);opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-bus-check-planned{animation:kBusCheckPlanned 10s ease-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-bus-check-planned{animation:kBusCheckPlanned 12.5s ease-out infinite}
 @keyframes kBusCheckPlanned{0%,61%{opacity:0;transform:scale(.55)}64%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
-.stories.inview .story-panel:not([hidden]) .k-bus-check-core{animation:kBusCheckCore 10s ease-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-bus-check-core{animation:kBusCheckCore 12.5s ease-out infinite}
 @keyframes kBusCheckCore{0%,65%{opacity:0;transform:scale(.55)}68%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
-.stories.inview .story-panel:not([hidden]) .k-bus-check-finance{animation:kBusCheckFinance 10s ease-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-bus-check-finance{animation:kBusCheckFinance 12.5s ease-out infinite}
 @keyframes kBusCheckFinance{0%,73.5%{opacity:0;transform:scale(.55)}76.5%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
-.stories.inview .story-panel:not([hidden]) .k-closewin{animation:kCloseWin 10s ease-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-closewin{animation:kCloseWin 12.5s ease-out infinite}
 @keyframes kCloseWin{0%,75.5%{opacity:.3}80%,92%{opacity:1}97%,100%{opacity:.3}}
-.stories.inview .story-panel:not([hidden]) .k-no-clash{animation:kNoClash 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-no-clash{animation:kNoClash 12.5s ease-in-out infinite}
 @keyframes kNoClash{0%,78%{opacity:.35}82%,92%{opacity:1}97%,100%{opacity:.35}}
 
 /* story 03 "The Close Cycle, Composed": the month-end close as a ring.
@@ -652,6 +661,8 @@ header.scrolled .header-social .social-btn:hover{color:var(--purple-text);
    filaments reach each fragment, lean it toward the ring, then retract
    as it glides in on a soft C-curve and fuses at the seam. One light sweep
    then travels the closed ring; spokes return support to the team.
+   11.5s loop (15% slower than the original 10s; keyframe percentages
+   unchanged, so sequence and easing are preserved proportionally).
    Base state = completed cycle (also the reduced-motion frame). */
 .art3 text{paint-order:stroke;stroke:#060d1f;stroke-width:4px;stroke-linejoin:round}
 .art3 .key-lbl{font-size:11px;font-weight:700;letter-spacing:.18em}
@@ -683,7 +694,7 @@ header.scrolled .header-social .social-btn:hover{color:var(--purple-text);
 .team-circle{fill:rgba(70,216,254,.04);stroke:var(--cyan);stroke-width:1.2;opacity:1}
 .key-swatch{stroke-width:3;stroke-linecap:round}
 
-.stories.inview .story-panel:not([hidden]) .k-arc-1{animation:kArc1 10s linear infinite}
+.stories.inview .story-panel:not([hidden]) .k-arc-1{animation:kArc1 11.5s linear infinite}
 @keyframes kArc1{
   0%,17.6%{transform:translate(var(--sx),var(--sy)) scale(.42) rotate(0deg);opacity:.5;filter:brightness(1);animation-timing-function:cubic-bezier(0,0,.2,1)}
   19%,19.4%{transform:translate(var(--ex),var(--ey)) scale(.42) rotate(var(--rot));opacity:.9;filter:brightness(1.22)}
@@ -739,18 +750,18 @@ header.scrolled .header-social .social-btn:hover{color:var(--purple-text);
   33.2%{transform:translate(0,0) scale(1) rotate(0deg);opacity:1;filter:brightness(1.033)}
   35.6%,93%{transform:translate(0,0) scale(1) rotate(0deg);opacity:1;filter:brightness(1);animation-timing-function:cubic-bezier(.65,0,.35,1)}
   98.5%,100%{transform:translate(var(--sx),var(--sy)) scale(.42) rotate(0deg);opacity:.5;filter:brightness(1)}}
-.stories.inview .story-panel:not([hidden]) .k-ray-1{animation:kRay1 10s linear infinite,kRayFade1 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-ray-1{animation:kRay1 11.5s linear infinite,kRayFade1 11.5s ease-in-out infinite}
 @keyframes kRay1{
   0%,14%{stroke-dashoffset:100;animation-timing-function:cubic-bezier(.25,.1,.25,1)}
   18.8%,19%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.4,0,.6,1)}
   24%,100%{stroke-dashoffset:-100}}
 @keyframes kRayFade1{0%,21.8%{opacity:1}24%,100%{opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-glint-1{animation:kGlint1 10s linear infinite,kGlintFade1 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-glint-1{animation:kGlint1 11.5s linear infinite,kGlintFade1 11.5s ease-in-out infinite}
 @keyframes kGlint1{
   0%,14%{stroke-dashoffset:5;animation-timing-function:cubic-bezier(.25,.1,.25,1)}
   18.8%,100%{stroke-dashoffset:-95}}
 @keyframes kGlintFade1{0%,14%{opacity:0}15.6%,19.4%{opacity:.6}21.4%,100%{opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-arc-2{animation:kArc2 10s linear infinite}
+.stories.inview .story-panel:not([hidden]) .k-arc-2{animation:kArc2 11.5s linear infinite}
 @keyframes kArc2{
   0%,18.2%{transform:translate(var(--sx),var(--sy)) scale(.42) rotate(0deg);opacity:.5;filter:brightness(1);animation-timing-function:cubic-bezier(0,0,.2,1)}
   19.6%,20%{transform:translate(var(--ex),var(--ey)) scale(.42) rotate(var(--rot));opacity:.9;filter:brightness(1.22)}
@@ -806,18 +817,18 @@ header.scrolled .header-social .social-btn:hover{color:var(--purple-text);
   33.3%{transform:translate(0,0) scale(1) rotate(0deg);opacity:1;filter:brightness(1.033)}
   35.6%,93%{transform:translate(0,0) scale(1) rotate(0deg);opacity:1;filter:brightness(1);animation-timing-function:cubic-bezier(.65,0,.35,1)}
   98.5%,100%{transform:translate(var(--sx),var(--sy)) scale(.42) rotate(0deg);opacity:.5;filter:brightness(1)}}
-.stories.inview .story-panel:not([hidden]) .k-ray-2{animation:kRay2 10s linear infinite,kRayFade2 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-ray-2{animation:kRay2 11.5s linear infinite,kRayFade2 11.5s ease-in-out infinite}
 @keyframes kRay2{
   0%,14.6%{stroke-dashoffset:100;animation-timing-function:cubic-bezier(.25,.1,.25,1)}
   19.4%,19.6%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.4,0,.6,1)}
   24.6%,100%{stroke-dashoffset:-100}}
 @keyframes kRayFade2{0%,22.4%{opacity:1}24.6%,100%{opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-glint-2{animation:kGlint2 10s linear infinite,kGlintFade2 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-glint-2{animation:kGlint2 11.5s linear infinite,kGlintFade2 11.5s ease-in-out infinite}
 @keyframes kGlint2{
   0%,14.6%{stroke-dashoffset:5;animation-timing-function:cubic-bezier(.25,.1,.25,1)}
   19.4%,100%{stroke-dashoffset:-95}}
 @keyframes kGlintFade2{0%,14.6%{opacity:0}16.2%,20%{opacity:.6}22%,100%{opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-arc-3{animation:kArc3 10s linear infinite}
+.stories.inview .story-panel:not([hidden]) .k-arc-3{animation:kArc3 11.5s linear infinite}
 @keyframes kArc3{
   0%,18.8%{transform:translate(var(--sx),var(--sy)) scale(.42) rotate(0deg);opacity:.5;filter:brightness(1);animation-timing-function:cubic-bezier(0,0,.2,1)}
   20.2%,20.6%{transform:translate(var(--ex),var(--ey)) scale(.42) rotate(var(--rot));opacity:.9;filter:brightness(1.22)}
@@ -873,44 +884,44 @@ header.scrolled .header-social .social-btn:hover{color:var(--purple-text);
   33.4%{transform:translate(0,0) scale(1) rotate(0deg);opacity:1;filter:brightness(1.033)}
   35.6%,93%{transform:translate(0,0) scale(1) rotate(0deg);opacity:1;filter:brightness(1);animation-timing-function:cubic-bezier(.65,0,.35,1)}
   98.5%,100%{transform:translate(var(--sx),var(--sy)) scale(.42) rotate(0deg);opacity:.5;filter:brightness(1)}}
-.stories.inview .story-panel:not([hidden]) .k-ray-3{animation:kRay3 10s linear infinite,kRayFade3 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-ray-3{animation:kRay3 11.5s linear infinite,kRayFade3 11.5s ease-in-out infinite}
 @keyframes kRay3{
   0%,15.2%{stroke-dashoffset:100;animation-timing-function:cubic-bezier(.25,.1,.25,1)}
   20%,20.2%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.4,0,.6,1)}
   25.2%,100%{stroke-dashoffset:-100}}
 @keyframes kRayFade3{0%,23%{opacity:1}25.2%,100%{opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-glint-3{animation:kGlint3 10s linear infinite,kGlintFade3 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-glint-3{animation:kGlint3 11.5s linear infinite,kGlintFade3 11.5s ease-in-out infinite}
 @keyframes kGlint3{
   0%,15.2%{stroke-dashoffset:5;animation-timing-function:cubic-bezier(.25,.1,.25,1)}
   20%,100%{stroke-dashoffset:-95}}
 @keyframes kGlintFade3{0%,15.2%{opacity:0}16.8%,20.6%{opacity:.6}22.6%,100%{opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-seam{animation:kSeam 10s linear infinite}
+.stories.inview .story-panel:not([hidden]) .k-seam{animation:kSeam 11.5s linear infinite}
 @keyframes kSeam{
   0%{stroke-dashoffset:100;opacity:0}
   33.6%{stroke-dashoffset:100;opacity:1;animation-timing-function:cubic-bezier(0,0,.2,1)}
   35.6%,36.5%{stroke-dashoffset:0;opacity:1}
   38.5%{stroke-dashoffset:0;opacity:0}
   39%,100%{stroke-dashoffset:100;opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-key-1{animation:kKey1 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-key-1{animation:kKey1 11.5s ease-in-out infinite}
 @keyframes kKey1{0%,31.4%{opacity:.7}34.4%,93%{opacity:1}97%,100%{opacity:.7}}
-.stories.inview .story-panel:not([hidden]) .k-key-2{animation:kKey2 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-key-2{animation:kKey2 11.5s ease-in-out infinite}
 @keyframes kKey2{0%,31.5%{opacity:.7}34.5%,93%{opacity:1}97%,100%{opacity:.7}}
-.stories.inview .story-panel:not([hidden]) .k-key-3{animation:kKey3 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-key-3{animation:kKey3 11.5s ease-in-out infinite}
 @keyframes kKey3{0%,31.6%{opacity:.7}34.6%,93%{opacity:1}97%,100%{opacity:.7}}
-.stories.inview .story-panel:not([hidden]) .k-stitch{animation:kStitch 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-stitch{animation:kStitch 11.5s ease-in-out infinite}
 @keyframes kStitch{
   0%{opacity:.7}7%{opacity:1}14%{opacity:.7}36%{opacity:.95}
   42%,93%{opacity:0}97%,100%{opacity:.7}}
-.stories.inview .story-panel:not([hidden]) .k-closer{animation:kCloser 10s ease-in-out infinite,kCloserFade 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-closer{animation:kCloser 11.5s ease-in-out infinite,kCloserFade 11.5s ease-in-out infinite}
 @keyframes kCloser{
   0%,36%{stroke-dashoffset:100;opacity:0}
   36.5%{stroke-dashoffset:92;opacity:1}
   42%,93%{stroke-dashoffset:0;opacity:1}
   97%,100%{stroke-dashoffset:0;opacity:0}}
 @keyframes kCloserFade{0%,36%{opacity:0}37.2%,93%{opacity:1}97%,100%{opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-notch{animation:kNotch 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-notch{animation:kNotch 11.5s ease-in-out infinite}
 @keyframes kNotch{0%,36%{opacity:0}42%,93%{opacity:.5}97%,100%{opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-sweep{animation:kSweep 10s cubic-bezier(.45,.05,.55,.95) infinite,kSweepFade 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-sweep{animation:kSweep 11.5s cubic-bezier(.45,.05,.55,.95) infinite,kSweepFade 11.5s ease-in-out infinite}
 @keyframes kSweep{
   0%,42%{stroke-dashoffset:-40;opacity:0}
   42.5%{stroke-dashoffset:-42;opacity:1}
@@ -918,30 +929,30 @@ header.scrolled .header-social .social-btn:hover{color:var(--purple-text);
   71%{stroke-dashoffset:-134;opacity:0}
   100%{stroke-dashoffset:-40;opacity:0}}
 @keyframes kSweepFade{0%,42%{opacity:0}44%,68%{opacity:1}71%,100%{opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-station-1{animation:kStation1 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-station-1{animation:kStation1 11.5s ease-in-out infinite}
 @keyframes kStation1{0%,44%{opacity:.45}47.4%,93%{opacity:1}97%,100%{opacity:.45}}
-.stories.inview .story-panel:not([hidden]) .k-station-2{animation:kStation2 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-station-2{animation:kStation2 11.5s ease-in-out infinite}
 @keyframes kStation2{0%,51%{opacity:.45}54.4%,93%{opacity:1}97%,100%{opacity:.45}}
-.stories.inview .story-panel:not([hidden]) .k-station-3{animation:kStation3 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-station-3{animation:kStation3 11.5s ease-in-out infinite}
 @keyframes kStation3{0%,57.5%{opacity:.45}60.9%,93%{opacity:1}97%,100%{opacity:.45}}
-.stories.inview .story-panel:not([hidden]) .k-station-4{animation:kStation4 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-station-4{animation:kStation4 11.5s ease-in-out infinite}
 @keyframes kStation4{0%,65.5%{opacity:.45}68.9%,93%{opacity:1}97%,100%{opacity:.45}}
-.stories.inview .story-panel:not([hidden]) .k-check-1{animation:kCheck1 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-check-1{animation:kCheck1 11.5s ease-in-out infinite}
 @keyframes kCheck1{0%,44%{opacity:0;transform:scale(.6)}47.4%,93%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
-.stories.inview .story-panel:not([hidden]) .k-check-2{animation:kCheck2 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-check-2{animation:kCheck2 11.5s ease-in-out infinite}
 @keyframes kCheck2{0%,51%{opacity:0;transform:scale(.6)}54.4%,93%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
-.stories.inview .story-panel:not([hidden]) .k-check-3{animation:kCheck3 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-check-3{animation:kCheck3 11.5s ease-in-out infinite}
 @keyframes kCheck3{0%,57.5%{opacity:0;transform:scale(.6)}60.9%,93%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
-.stories.inview .story-panel:not([hidden]) .k-check-4{animation:kCheck4 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-check-4{animation:kCheck4 11.5s ease-in-out infinite}
 @keyframes kCheck4{0%,65.5%{opacity:0;transform:scale(.6)}68.9%,93%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
-.stories.inview .story-panel:not([hidden]) .k-spoke{animation:kSpoke 10s ease-in-out infinite,kSpokeFade 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-spoke{animation:kSpoke 11.5s ease-in-out infinite,kSpokeFade 11.5s ease-in-out infinite}
 @keyframes kSpoke{
   0%,68%{stroke-dashoffset:100;opacity:0}
   68.5%{stroke-dashoffset:92;opacity:1}
   74%,93%{stroke-dashoffset:0;opacity:1}
   97%,100%{stroke-dashoffset:0;opacity:0}}
 @keyframes kSpokeFade{0%,68%{opacity:0}69.2%,93%{opacity:1}97%,100%{opacity:0}}
-.stories.inview .story-panel:not([hidden]) .k-team{animation:kTeam 10s ease-in-out infinite}
+.stories.inview .story-panel:not([hidden]) .k-team{animation:kTeam 11.5s ease-in-out infinite}
 @keyframes kTeam{0%,68%{opacity:.4}74%,93%{opacity:1}98%,100%{opacity:.4}}
 
 /* metric band + narrative, denser */
@@ -1421,6 +1432,16 @@ footer{background:var(--navy);color:#fff;border-top:1px solid var(--line-d);padd
   h2{font-size:clamp(29px,7.4vw,44px);overflow-wrap:break-word}
   .lede{font-size:16px;line-height:1.72}
   .eyebrow{letter-spacing:.18em;margin-bottom:16px}
+  /* scroll-reveal on phones is fade-only, no 22px slide: toward the
+     bottom the reveals come thick and fast (five principle cards,
+     the statement, the quote, then the whole tall Contact block),
+     and each one sliding up against the momentum scroll read as the
+     page jumping randomly near Contact. The script also starts the
+     mobile fade before the block reaches the fold, so it has settled
+     by the time it is read. Desktop keeps the slide exactly as
+     approved. */
+  .reveal{transform:none}
+  .reveal.in{transform:none}
   /* hamburger-menu sections land at the beginning of the section,
      clear of the fixed header: without an offset the section top
      sat at the very top of the viewport and its eyebrow hid under
@@ -1725,6 +1746,20 @@ footer{background:var(--navy);color:#fff;border-top:1px solid var(--line-d);padd
 @media (prefers-reduced-motion:reduce){.geo-sq{animation:none}}
 .brand{cursor:pointer}
 </style>
+<!-- GoatCounter analytics (guillermovasquez.goatcounter.com): cookieless
+     pageviews, no personal data. gcEvent sends the custom events wired
+     below (contact form, social links, capability cards, success
+     stories); it is a no-op if count.js is blocked or has not loaded. -->
+<script>
+window.gcEvent = function(name){
+  try {
+    if (window.goatcounter && typeof window.goatcounter.count === 'function')
+      window.goatcounter.count({path: name, title: name, event: true});
+  } catch (e) { /* analytics must never break the page */ }
+};
+</script>
+<script data-goatcounter="https://guillermovasquez.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -2155,22 +2190,22 @@ footer{background:var(--navy);color:#fff;border-top:1px solid var(--line-d);padd
                 <path class="converge-path" d="M52 108 C 110 104, 162 96, 202 90"/>
                 <path class="converge-path" d="M112 118 C 150 112, 182 100, 202 90"/>
                 <circle class="input-node k-input" cx="30" cy="62" r="6" style="--d:0s"/>
-                <circle class="input-node k-input" cx="76" cy="44" r="6" style="--d:.22s"/>
-                <circle class="input-node k-input" cx="124" cy="64" r="6" style="--d:.44s"/>
-                <circle class="input-node k-input" cx="52" cy="108" r="6" style="--d:.66s"/>
-                <circle class="input-node k-input" cx="112" cy="118" r="6" style="--d:.88s"/>
+                <circle class="input-node k-input" cx="76" cy="44" r="6" style="--d:.275s"/>
+                <circle class="input-node k-input" cx="124" cy="64" r="6" style="--d:.55s"/>
+                <circle class="input-node k-input" cx="52" cy="108" r="6" style="--d:.825s"/>
+                <circle class="input-node k-input" cx="112" cy="118" r="6" style="--d:1.1s"/>
                 <circle class="travel-dot k-hop2" cx="30" cy="62" r="4" fill="#f5b04c" style="--hx1:46px;--hy1:-18px;--hx2:94px;--hy2:2px"/>
                 <circle class="travel-dot k-converge" cx="30" cy="62" r="4.5" fill="#46d8fe" style="--d:0s;--dx:168px;--dy:28px;--mx:84px;--my:2px"/>
-                <circle class="travel-dot k-converge" cx="76" cy="44" r="4.5" fill="#46d8fe" style="--d:.22s;--dx:122px;--dy:46px;--mx:62px;--my:16px"/>
-                <circle class="travel-dot k-converge" cx="124" cy="64" r="4.5" fill="#46d8fe" style="--d:.44s;--dx:74px;--dy:26px;--mx:38px;--my:8px"/>
-                <circle class="travel-dot k-converge" cx="52" cy="108" r="4.5" fill="#46d8fe" style="--d:.66s;--dx:146px;--dy:-18px;--mx:74px;--my:-2px"/>
-                <circle class="travel-dot k-converge" cx="112" cy="118" r="4.5" fill="#46d8fe" style="--d:.88s;--dx:86px;--dy:-28px;--mx:44px;--my:-10px"/>
+                <circle class="travel-dot k-converge" cx="76" cy="44" r="4.5" fill="#46d8fe" style="--d:.275s;--dx:122px;--dy:46px;--mx:62px;--my:16px"/>
+                <circle class="travel-dot k-converge" cx="124" cy="64" r="4.5" fill="#46d8fe" style="--d:.55s;--dx:74px;--dy:26px;--mx:38px;--my:8px"/>
+                <circle class="travel-dot k-converge" cx="52" cy="108" r="4.5" fill="#46d8fe" style="--d:.825s;--dx:146px;--dy:-18px;--mx:74px;--my:-2px"/>
+                <circle class="travel-dot k-converge" cx="112" cy="118" r="4.5" fill="#46d8fe" style="--d:1.1s;--dx:86px;--dy:-28px;--mx:44px;--my:-10px"/>
                 <rect class="repo-base" x="202" y="62" width="56" height="56" rx="10"/>
                 <path class="layer" d="M214 75 L230 70 L246 75 L230 80 Z"/>
-                <path class="layer k-layer k-layer-2" d="M214 82 L230 77 L246 82 L230 87 Z" style="--d:.22s"/>
-                <path class="layer k-layer k-layer-3" d="M214 89 L230 84 L246 89 L230 94 Z" style="--d:.44s"/>
-                <path class="layer k-layer k-layer-4" d="M214 96 L230 91 L246 96 L230 101 Z" style="--d:.66s"/>
-                <path class="layer k-layer k-layer-5" d="M214 103 L230 98 L246 103 L230 108 Z" style="--d:.88s"/>
+                <path class="layer k-layer k-layer-2" d="M214 82 L230 77 L246 82 L230 87 Z" style="--d:.275s"/>
+                <path class="layer k-layer k-layer-3" d="M214 89 L230 84 L246 89 L230 94 Z" style="--d:.55s"/>
+                <path class="layer k-layer k-layer-4" d="M214 96 L230 91 L246 96 L230 101 Z" style="--d:.825s"/>
+                <path class="layer k-layer k-layer-5" d="M214 103 L230 98 L246 103 L230 108 Z" style="--d:1.1s"/>
                 <rect class="repo-ring k-repo-ring" x="202" y="62" width="56" height="56" rx="10"/>
                 <text class="lbl lbl-w" x="230" y="142" text-anchor="middle">SINGLE REPOSITORY</text>
                 <text class="lbl" x="312" y="18" style="font-size:10.5px;letter-spacing:.1em">APPLICATION DOWNTIME</text>
@@ -2220,22 +2255,22 @@ footer{background:var(--navy);color:#fff;border-top:1px solid var(--line-d);padd
                 <path class="converge-path" d="M215 42 C 200 60, 186 78, 174 92"/>
                 <path class="converge-path" d="M278 54 C 235 66, 200 80, 178 92"/>
                 <circle class="input-node k-input" cx="35" cy="52" r="6" style="--d:0s"/>
-                <circle class="input-node k-input" cx="95" cy="40" r="6" style="--d:.22s"/>
-                <circle class="input-node k-input" cx="155" cy="56" r="6" style="--d:.44s"/>
-                <circle class="input-node k-input" cx="215" cy="42" r="6" style="--d:.66s"/>
-                <circle class="input-node k-input" cx="278" cy="54" r="6" style="--d:.88s"/>
+                <circle class="input-node k-input" cx="95" cy="40" r="6" style="--d:.275s"/>
+                <circle class="input-node k-input" cx="155" cy="56" r="6" style="--d:.55s"/>
+                <circle class="input-node k-input" cx="215" cy="42" r="6" style="--d:.825s"/>
+                <circle class="input-node k-input" cx="278" cy="54" r="6" style="--d:1.1s"/>
                 <circle class="travel-dot k-hop2" cx="35" cy="52" r="4" fill="#f5b04c" style="--hx1:60px;--hy1:-12px;--hx2:120px;--hy2:4px"/>
                 <circle class="travel-dot k-converge" cx="35" cy="52" r="4.5" fill="#46d8fe" style="--d:0s;--dx:135px;--dy:40px;--mx:68px;--my:12px"/>
-                <circle class="travel-dot k-converge" cx="95" cy="40" r="4.5" fill="#46d8fe" style="--d:.22s;--dx:75px;--dy:52px;--mx:38px;--my:20px"/>
-                <circle class="travel-dot k-converge" cx="155" cy="56" r="4.5" fill="#46d8fe" style="--d:.44s;--dx:15px;--dy:36px;--mx:8px;--my:14px"/>
-                <circle class="travel-dot k-converge" cx="215" cy="42" r="4.5" fill="#46d8fe" style="--d:.66s;--dx:-45px;--dy:50px;--mx:-22px;--my:18px"/>
-                <circle class="travel-dot k-converge" cx="278" cy="54" r="4.5" fill="#46d8fe" style="--d:.88s;--dx:-108px;--dy:38px;--mx:-54px;--my:8px"/>
+                <circle class="travel-dot k-converge" cx="95" cy="40" r="4.5" fill="#46d8fe" style="--d:.275s;--dx:75px;--dy:52px;--mx:38px;--my:20px"/>
+                <circle class="travel-dot k-converge" cx="155" cy="56" r="4.5" fill="#46d8fe" style="--d:.55s;--dx:15px;--dy:36px;--mx:8px;--my:14px"/>
+                <circle class="travel-dot k-converge" cx="215" cy="42" r="4.5" fill="#46d8fe" style="--d:.825s;--dx:-45px;--dy:50px;--mx:-22px;--my:18px"/>
+                <circle class="travel-dot k-converge" cx="278" cy="54" r="4.5" fill="#46d8fe" style="--d:1.1s;--dx:-108px;--dy:38px;--mx:-54px;--my:8px"/>
                 <rect class="repo-base" x="144" y="92" width="52" height="52" rx="10"/>
                 <path class="layer" d="M156 107 L170 102 L184 107 L170 112 Z"/>
-                <path class="layer k-layer k-layer-2" d="M156 113.5 L170 108.5 L184 113.5 L170 118.5 Z" style="--d:.22s"/>
-                <path class="layer k-layer k-layer-3" d="M156 120 L170 115 L184 120 L170 125 Z" style="--d:.44s"/>
-                <path class="layer k-layer k-layer-4" d="M156 126.5 L170 121.5 L184 126.5 L170 131.5 Z" style="--d:.66s"/>
-                <path class="layer k-layer k-layer-5" d="M156 133 L170 128 L184 133 L170 138 Z" style="--d:.88s"/>
+                <path class="layer k-layer k-layer-2" d="M156 113.5 L170 108.5 L184 113.5 L170 118.5 Z" style="--d:.275s"/>
+                <path class="layer k-layer k-layer-3" d="M156 120 L170 115 L184 120 L170 125 Z" style="--d:.55s"/>
+                <path class="layer k-layer k-layer-4" d="M156 126.5 L170 121.5 L184 126.5 L170 131.5 Z" style="--d:.825s"/>
+                <path class="layer k-layer k-layer-5" d="M156 133 L170 128 L184 133 L170 138 Z" style="--d:1.1s"/>
                 <rect class="repo-ring k-repo-ring" x="144" y="92" width="52" height="52" rx="10"/>
                 <text class="lbl lbl-w" x="170" y="164" text-anchor="middle">SINGLE REPOSITORY</text>
                 <text class="lbl" x="22" y="184">APPLICATION DOWNTIME</text>
@@ -2756,22 +2791,32 @@ var navItems = [];
   if (links.length) navItems.push({id:id, section:section, links:links});
 });
 var activeNavId = null;
+// activation line just below the bar + social row (not the whole
+// header, whose height grows when the mobile menu opens). Both
+// heights are fixed per breakpoint, so measure once and on resize
+// instead of reading offsetHeight on every scroll frame — those
+// reads, after a class write, forced a synchronous layout each
+// frame and made phone scrolling steppy.
+var headerLine = 0;
+function measureHeaderLine(){
+  headerLine = header.querySelector('.bar').offsetHeight +
+    header.querySelector('.header-social').offsetHeight + 32;
+}
+measureHeaderLine();
+window.addEventListener('resize', measureHeaderLine);
 function updateHeader(){
+  // all layout reads first, then the writes, for the same reason
   var y = window.scrollY;
-  header.classList.toggle('scrolled', y > 40);
   var max = document.documentElement.scrollHeight - window.innerHeight;
   var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
-  scrollProgress.style.transform = 'scaleX(' + p + ')';
-  // activation line just below the bar + social row (not the whole
-  // header, whose height grows when the mobile menu opens)
-  var line = header.querySelector('.bar').offsetHeight +
-    header.querySelector('.header-social').offsetHeight + 32;
   var current = null;
   navItems.forEach(function(item){
-    if (item.section.getBoundingClientRect().top <= line) current = item;
+    if (item.section.getBoundingClientRect().top <= headerLine) current = item;
   });
   if (max > 0 && y >= max - 2 && navItems.length)
     current = navItems[navItems.length - 1];
+  header.classList.toggle('scrolled', y > 40);
+  scrollProgress.style.transform = 'scaleX(' + p + ')';
   var currentId = current ? current.id : null;
   if (currentId !== activeNavId){
     activeNavId = currentId;
@@ -2886,10 +2931,17 @@ if (!reduced) {
   }, 2600);
 }
 
-// reveal on scroll
+// reveal on scroll. On phones (<=900px, where the reveal is
+// fade-only — see the mobile CSS) the fade starts while the block
+// is still below the fold, so it has settled before it is read
+// instead of appearing mid-scroll; desktop keeps the original
+// 12%-visible trigger and slide.
+var revealOpts = window.matchMedia('(max-width: 900px)').matches
+  ? {threshold:0, rootMargin:'0px 0px 22% 0px'}
+  : {threshold:.12};
 var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
   entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-}, {threshold:.12}) : null;
+}, revealOpts) : null;
 document.querySelectorAll('.reveal').forEach(function(el){
   if (io && !reduced) io.observe(el); else el.classList.add('in');
 });
@@ -2944,6 +2996,7 @@ function selectStory(i, focus){
   panel.classList.remove('play');
   void panel.offsetWidth; // restart the entrance animation
   panel.classList.add('play');
+  if (window.gcEvent) window.gcEvent('story-select-0' + (i + 1));
   if (focus) storyTabs[i].focus();
 }
 // auto-cycle highlight, at every width: before the first tap or
@@ -3014,9 +3067,13 @@ storyTabs.forEach(function(tab, i){
 if ('IntersectionObserver' in window && !reduced) {
   var storyIO = new IntersectionObserver(function(entries){
     entries.forEach(function(e){
-      if (e.isIntersecting){ storySection.classList.add('inview'); storyIO.unobserve(e.target); }
+      if (e.intersectionRatio >= .08) storySection.classList.add('inview');
+      // pause the diagrams' infinite animations while the section
+      // is off-screen (see .anim-paused in the CSS); they resume in
+      // phase when it scrolls back into view
+      storySection.classList.toggle('anim-paused', !e.isIntersecting);
     });
-  }, {threshold:.08});
+  }, {threshold:[0,.08]});
   storyIO.observe(storySection);
 } else {
   storySection.classList.add('inview');
@@ -3326,6 +3383,7 @@ contactForm.addEventListener('submit', function(ev){
         contactForm.reset();
         showContactStatus('success',
           "Message sent — thank you. I'll get back to you soon.");
+        if (window.gcEvent) window.gcEvent('contact-form-submit');
       } else {
         fail();
       }
@@ -3517,6 +3575,63 @@ contactForm.addEventListener('submit', function(ev){
     window.setTimeout(updateYear, Math.max(delay, 1000));
   }
   updateYear();
+})();
+</script>
+<script>
+// GoatCounter custom events: social-link clicks and capability-card
+// expansions (story selection and contact-form success are wired in
+// the main script above). Event names carry no personal data, and
+// gcEvent is a no-op if count.js is blocked or has not loaded yet.
+(function(){
+  if (!window.gcEvent) return;
+
+  // Social clicks: one delegated listener covers the header and
+  // footer icon rows, the contact-section LinkedIn button, and the
+  // footer Contact links (Email / LinkedIn) alike.
+  var socialHosts = [
+    ['linkedin.com', 'social-linkedin'],
+    ['facebook.com', 'social-facebook'],
+    ['youtube.com', 'social-youtube'],
+    ['youtu.be', 'social-youtube'],
+    ['instagram.com', 'social-instagram'],
+    ['wa.me', 'social-whatsapp'],
+    ['whatsapp.com', 'social-whatsapp'],
+    ['x.com', 'social-x'],
+    ['twitter.com', 'social-x']
+  ];
+  document.addEventListener('click', function(ev){
+    var link = ev.target && ev.target.closest ?
+      ev.target.closest('a[href]') : null;
+    if (!link) return;
+    if (link.protocol === 'mailto:') { window.gcEvent('social-email'); return; }
+    var host = (link.hostname || '').toLowerCase();
+    for (var i = 0; i < socialHosts.length; i++) {
+      var domain = socialHosts[i][0];
+      if (host === domain ||
+          host.slice(-(domain.length + 1)) === '.' + domain) {
+        window.gcEvent(socialHosts[i][1]);
+        return;
+      }
+    }
+  });
+
+  // Capability expansions: watch each card's is-open class so every
+  // expansion path counts exactly once — a direct card click, a
+  // FOCUS / footer deep link (desktop and mobile handlers), and a
+  // later #cap-… hash change. Collapsing never counts. Registered
+  // after the scripts above, so a card opened by a shared #cap-…
+  // link on arrival is the starting state, not an expansion event.
+  if (!('MutationObserver' in window)) return;
+  var cards = document.querySelectorAll('.cap');
+  Array.prototype.forEach.call(cards, function(card){
+    var wasOpen = card.classList.contains('is-open');
+    new MutationObserver(function(){
+      var isOpen = card.classList.contains('is-open');
+      if (isOpen && !wasOpen && card.id.indexOf('cap-') === 0)
+        window.gcEvent('capability-expand-' + card.id.slice(4));
+      wasOpen = isOpen;
+    }).observe(card, {attributes: true, attributeFilter: ['class']});
+  });
 })();
 
 document.querySelectorAll('a[href^="#"]:not([data-cap-target])').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');e.preventDefault();if(typeof setMenu==='function')setMenu(false);if(id==='#top'||!document.querySelector(id)){window.scrollTo({top:0,behavior:'smooth'});}else{var y=document.querySelector(id).getBoundingClientRect().top+window.scrollY-64;window.scrollTo({top:y,behavior:'smooth'});}history.replaceState(null,'',id);});});
